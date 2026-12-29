@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>초간단만보기 — 만보기무료어플, 걸음수 측정기, 걷기 위젯</title>
+<meta name="description" content="초간단만보기: GPS 없이 배터리 절약, 로그인·전면광고 없이 하루 걸음 수를 큰 숫자와 원형 목표 링으로 보여 주는 무료 만보기. 일별·주별·월별 기록 그래프, 목표 달성 배지, 홈 화면 위젯, CSV 내보내기 무료, 10개 언어 지원.">
+<style>
+  :root { --ground:#F2F4F6; --card:#FFFFFF; --text:#191F28; --sub:#6B7684; --muted:#8B95A1; --brand:#FF6B35; --brand-deep:#C9431B; --brand-soft:#FFEFE8; --mint:#12B886; --mint-soft:#D7F7E3; --amber:#9A6200; --amber-soft:#FFF2D6; --line:#E5E8EB; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ground); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; line-height:1.65; word-break:keep-all; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 64px; }
+  header { display:flex; align-items:center; justify-content:space-between; padding: 4px 4px 24px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; }
+  .brand img { width:38px; height:38px; border-radius:12px; }
+  header a { color:var(--sub); text-decoration:none; font-size:14px; font-weight:600; }
+  .hero { background:var(--card); border-radius:28px; padding:40px 32px; text-align:center; box-shadow:0 2px 12px rgba(25,31,40,.04); }
+  .hero img.app { width:112px; height:112px; border-radius:28px; box-shadow:0 8px 24px rgba(255,107,53,.25); }
+  .hero h1 { font-size:38px; margin:18px 0 8px; letter-spacing:-.03em; }
+  .hero p { color:var(--sub); font-size:17px; margin:0 auto; max-width:600px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:20px; }
+  .badge { background:var(--ground); color:#4E5968; border-radius:999px; padding:8px 14px; font-size:13px; font-weight:700; }
+  .badge.brand { background:var(--brand-soft); color:var(--brand-deep); }
+  .badge.mint { background:var(--mint-soft); color:#0B7A55; }
+  .badge.amber { background:var(--amber-soft); color:var(--amber); }
+  h2 { font-size:22px; letter-spacing:-.02em; margin:36px 4px 14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; }
+  .card { background:var(--card); border-radius:22px; padding:22px 22px; box-shadow:0 2px 10px rgba(25,31,40,.04); }
+  .card .emoji { font-size:24px; }
+  .card h3 { font-size:17px; margin:10px 0 6px; letter-spacing:-.01em; }
+  .card p { margin:0; color:var(--sub); font-size:14px; }
+  .notice { background:var(--card); border-radius:22px; padding:22px; margin-top:12px; font-size:14px; color:var(--sub); }
+  .notice strong { color:var(--text); }
+  .links { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+  .links a { display:inline-block; background:var(--brand); color:#fff; text-decoration:none; font-weight:700; font-size:14px; padding:12px 18px; border-radius:14px; }
+  footer { text-align:center; color:var(--muted); font-size:13px; margin-top:36px; }
+  footer a { color:var(--sub); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="icon-512.png" alt="초간단만보기 아이콘"> 초간단만보기</div>
+    <a href="privacy-policy.html">개인정보처리방침</a>
+  </header>
+
+  <section class="hero">
+    <img class="app" src="icon-512.png" alt="초간단만보기 앱 아이콘">
+    <h1>초간단만보기</h1>
+    <p>로그인도, 전면광고도 없이 하루 걸음 수를 큰 숫자와 원형 목표 링 하나로 보여 주는 무료 만보기예요. GPS 없이 기기 센서만 써서 배터리를 아끼고, 기록은 내 기기에만 저장합니다.</p>
+    <div class="badges">
+      <span class="badge brand">GPS 없이 배터리 절약</span>
+      <span class="badge amber">로그인 · 전면광고 없음</span>
+      <span class="badge mint">기록은 기기에만 저장</span>
+      <span class="badge">홈 화면 위젯</span>
+      <span class="badge">10개 언어 지원</span>
+      <span class="badge">광고 제거 인앱 결제 (₩2,900)</span>
+    </div>
+    <div class="links" style="justify-content:center">
+      <a href="privacy-policy.html">개인정보처리방침 보기</a>
+      <a href="contact.html" style="background:#EEF1F4;color:#191F28">문의하기</a>
+    </div>
+  </section>
+
+  <h2>주요 기능</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="emoji">🚶</div>
+      <h3>오늘 걸음 수 한눈에</h3>
+      <p>오늘 걸은 걸음 수를 큰 숫자와 원형 목표 링으로 보여 줘요. 거리(km)·칼로리(kcal)·걷기 시간도 보폭과 체중으로 자동 계산합니다.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🔋</div>
+      <h3>GPS 없이 배터리 절약</h3>
+      <p>위치 권한을 쓰지 않고 기기 내장 걸음 센서(TYPE_STEP_COUNTER)만 사용해요. 센서가 없는 기기는 가속도계 리듬 필터로 걸음을 세며, 흔들기·차량 이동 오측을 줄입니다.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">📊</div>
+      <h3>일별 · 주별 · 월별 기록</h3>
+      <p>최근 7일·8주·6개월 걸음 수를 막대 그래프로 보고, 합계·평균·최고를 확인해요. 일일 목표(3,000~20,000걸음)도 언제든 바꿀 수 있어요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🏅</div>
+      <h3>목표 달성 배지</h3>
+      <p>첫 걸음·첫 목표 달성·3일 연속·7일 연속·7일 기록·누적 10만 걸음 배지와 연속 달성 일수를 보여 줘요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">📱</div>
+      <h3>홈 화면 위젯 · 상태 알림</h3>
+      <p>4×1 홈 화면 위젯에서 오늘 걸음 수와 목표 달성률을 바로 보고, 설정에서 켜면 포그라운드 알림에 걸음 수를 계속 표시해요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">📄</div>
+      <h3>CSV 내보내기 무료</h3>
+      <p>모든 날짜의 걸음 기록을 CSV 파일로 무료로 내보내요. 스프레드시트에서 열어 직접 분석할 수 있어요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🌍</div>
+      <h3>10개 언어 지원</h3>
+      <p>한국어·영어·일본어·중국어 번체·스페인어·포르투갈어(브라질)·독일어·프랑스어·인도네시아어·베트남어를 지원하며, 설정에서 앱 언어를 직접 고를 수 있어요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🌗</div>
+      <h3>라이트 · 다크 테마</h3>
+      <p>시스템 설정을 따르거나 라이트·다크를 직접 고를 수 있어요. 넓은 여백과 둥근 카드의 깔끔한 화면으로 밤에도 편하게 봅니다.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🚫</div>
+      <h3>광고 제거 (1회성 인앱 결제)</h3>
+      <p>설정에서 1회성 인앱 결제(₩2,900 · Google Play 실시간 가격)로 하단 배너 광고를 영구히 없앨 수 있어요. 구매 즉시 배너가 사라지고, 앱을 다시 설치해도 ‘구매 복원’으로 되살립니다. 결제는 Google Play가 처리합니다.</p>
+    </div>
+  </div>
+
+  <h2>알려 두실 점</h2>
+  <div class="notice">
+    <p style="margin:0 0 8px"><strong>광고 안내.</strong> 앱 하단에는 Google AdMob 배너 광고가 게재되며, 광고 맞춤설정에 광고 ID가 사용될 수 있습니다. 설정의 ‘광고 제거’ 인앱 결제(₩2,900)로 광고를 영구히 없앨 수 있습니다. 자세한 내용은 <a href="privacy-policy.html">개인정보처리방침</a>에서 확인하세요.</p>
+    <p style="margin:0 0 8px"><strong>신체 활동 권한.</strong> 걸음 수를 세기 위해 신체 활동(ACTIVITY_RECOGNITION) 권한을 사용합니다. 위치 정보는 수집하지 않으며, 걸음 데이터는 기기 밖으로 전송하지 않습니다.</p>
+    <p style="margin:0 0 8px"><strong>참고용 추정치.</strong> 걸음 수·거리·칼로리·걷기 시간은 참고용 추정치이며 의료적 진단·치료 목적으로 쓰이지 않습니다.</p>
+    <p style="margin:0 0 8px"><strong>기기 내부 저장.</strong> 걸음 기록과 설정은 이용자의 기기(SharedPreferences)에만 저장됩니다. 회원가입도 로그인도 없습니다.</p>
+    <p style="margin:0"><strong>문의.</strong> <a href="contact.html">문의 페이지</a> · <a href="mailto:psdus0331@gmail.com">psdus0331@gmail.com</a></p>
+  </div>
+
+  <footer>
+    © 2026 초간단만보기 v1.0.0 · <a href="privacy-policy.html">개인정보처리방침</a> · <a href="contact.html">문의하기</a>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>초간단만보기 — 문의하기</title>
+<style>
+  :root { --ground:#F2F4F6; --card:#FFFFFF; --text:#191F28; --sub:#6B7684; --muted:#8B95A1; --brand:#FF6B35; --brand-deep:#C9431B; --brand-soft:#FFEFE8; --line:#E5E8EB; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ground); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; line-height:1.7; word-break:keep-all; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 40px 20px 72px; }
+  .card { background:var(--card); border-radius:24px; padding:32px 28px; box-shadow:0 2px 10px rgba(25,31,40,.04); }
+  h1 { font-size:26px; margin:0 0 6px; letter-spacing:-.02em; }
+  .meta { color:var(--sub); font-size:14px; margin-bottom:22px; }
+  h2 { font-size:17px; margin:26px 0 8px; letter-spacing:-.01em; }
+  p, li { font-size:15px; color:#333D4B; }
+  a { color:var(--brand-deep); text-decoration:none; font-weight:700; }
+  a:hover { text-decoration:underline; }
+  .pill { display:inline-block; background:var(--brand-soft); color:var(--brand-deep); font-weight:700; font-size:13px; padding:6px 12px; border-radius:999px; margin-bottom:16px; }
+  .box { background:var(--ground); border-radius:16px; padding:18px 18px; margin-top:14px; }
+  .label { font-size:12px; color:var(--muted); font-weight:700; margin-top:12px; }
+  .value { font-size:18px; font-weight:800; color:var(--text); }
+  .btns { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+  .btn { display:inline-block; background:var(--brand); color:#fff; font-weight:700; font-size:14px; padding:12px 18px; border-radius:14px; }
+  .btn.ghost { background:var(--brand-soft); color:var(--brand-deep); }
+  .btn.grey { background:#EEF1F4; color:#191F28; }
+  .back { display:inline-block; margin-bottom:18px; font-size:14px; color:var(--sub); font-weight:600; }
+  footer { color:var(--muted); font-size:13px; text-align:center; margin-top:26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← 초간단만보기 홈</a>
+  <div class="card">
+    <div class="pill">문의하기</div>
+    <h1>문의하기 · 앱 정보</h1>
+    <div class="meta">앱 이름: 초간단만보기 · 패키지명: com.jootaanim.pedometer · 버전 1.0.0</div>
+
+    <p>앱을 쓰다가 불편한 점, 오류, 건의할 점이 있으면 아래 이메일로 알려 주세요. 확인하는 대로 답장드리겠습니다.</p>
+
+    <div class="box">
+      <div class="label">운영자</div>
+      <div class="value">psdus</div>
+      <div class="label">이메일</div>
+      <div class="value">psdus0331@gmail.com</div>
+      <div class="btns">
+        <a class="btn" href="mailto:psdus0331@gmail.com?subject=%EC%B4%88%EA%B0%84%EB%8B%A8%EB%A7%8C%EB%B3%B4%EA%B8%B0%20%EB%AC%B8%EC%9D%98">메일 보내기</a>
+        <a class="btn ghost" href="privacy-policy.html">개인정보처리방침</a>
+        <a class="btn grey" href="./">앱 소개</a>
+      </div>
+    </div>
+
+    <h2>문의할 때 알려 주시면 좋은 것</h2>
+    <ul>
+      <li>쓰고 계신 휴대폰 기종과 안드로이드 버전</li>
+      <li>어느 화면에서 어떤 일이 있었는지 (오늘·기록·설정)</li>
+      <li>걸음 수가 실제와 다른 경우라면 대략적인 걸음 수와 시간대</li>
+    </ul>
+
+    <h2>앱이 저장하는 정보</h2>
+    <p>걸음 기록과 설정은 이용자의 기기에만 저장되며 운영자가 볼 수 없습니다. 자세한 내용은 <a href="privacy-policy.html">개인정보처리방침</a>을 확인해 주세요.</p>
+  </div>
+  <footer>© 2026 초간단만보기 · <a href="privacy-policy.html">개인정보처리방침</a></footer>
+</div>
+</body>
+</html>

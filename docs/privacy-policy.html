@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>초간단만보기 개인정보처리방침</title>
+<style>
+  :root { --ground:#F2F4F6; --card:#FFFFFF; --text:#191F28; --sub:#6B7684; --muted:#8B95A1; --brand:#FF6B35; --brand-deep:#C9431B; --brand-soft:#FFEFE8; --line:#E5E8EB; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ground); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; line-height:1.7; word-break:keep-all; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 40px 20px 72px; }
+  .card { background:var(--card); border-radius:24px; padding:32px 28px; box-shadow:0 2px 10px rgba(25,31,40,.04); }
+  h1 { font-size:28px; margin:0 0 6px; letter-spacing:-.02em; }
+  .meta { color:var(--sub); font-size:14px; margin-bottom:22px; }
+  h2 { font-size:18px; margin:30px 0 10px; letter-spacing:-.01em; }
+  p, li { font-size:15px; color:#333D4B; }
+  ul { margin:8px 0 0; padding-left:20px; }
+  li { margin:4px 0; }
+  a { color:var(--brand-deep); text-decoration:none; font-weight:600; }
+  a:hover { text-decoration:underline; }
+  .pill { display:inline-block; background:var(--brand-soft); color:var(--brand-deep); font-weight:700; font-size:13px; padding:6px 12px; border-radius:999px; margin-bottom:16px; }
+  .note { background:var(--ground); border-radius:14px; padding:14px 16px; font-size:14px; color:var(--sub); margin-top:12px; }
+  table { width:100%; border-collapse:collapse; margin-top:10px; font-size:14px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--sub); font-weight:600; width:34%; }
+  footer { color:var(--muted); font-size:13px; text-align:center; margin-top:26px; }
+  .back { display:inline-block; margin-bottom:18px; font-size:14px; color:var(--sub); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← 초간단만보기 홈</a>
+  <div class="card">
+    <div class="pill">개인정보처리방침</div>
+    <h1>초간단만보기 개인정보처리방침</h1>
+    <div class="meta">앱 이름: 초간단만보기 (패키지명: com.jootaanim.pedometer) · 시행일: 2026년 12월 29일 · 인앱 결제 고지: 2026년 12월 29일 · 버전 1.0.0</div>
+
+    <p>초간단만보기(이하 “앱”)는 이용자의 날짜별 걸음 수와 앱 설정을 <strong>이용자의 기기 내부에만 저장</strong>하고, 개발자의 서버로 전송하거나 수집하지 않습니다. 회원가입·로그인·계정이 없으며, 앱은 무료 제공을 위해 화면 하단에 Google AdMob 배너 광고를 표시합니다. Google Play 인앱 결제(1회성)로 <strong>광고 제거</strong>를 구매할 수 있습니다. 이 방침은 앱이 어떤 정보를 저장하고, 신체 활동 등 권한을 어떻게 사용하며, 광고·결제 서비스가 어떤 정보를 처리할 수 있는지 설명합니다.</p>
+
+    <h2>1. 개발자가 수집하지 않는 정보</h2>
+    <ul>
+      <li>날짜별 걸음 수와 거리·칼로리·걷기 시간 계산값</li>
+      <li>앱 설정(일일 목표, 보폭, 체중, 걸음 민감도, 포그라운드 알림, 테마, 언어)</li>
+      <li>기기의 위치 정보 — 앱은 위치 권한을 요청하지 않으며 GPS를 사용하지 않습니다</li>
+      <li>이름, 전화번호, 이메일 주소 같은 이용자 식별 정보</li>
+    </ul>
+    <p>위 정보는 모두 이용자의 기기 안에서만 처리·저장되며, 개발자는 열람할 수 없습니다.</p>
+
+    <h2>2. 신체 활동 권한 (ACTIVITY_RECOGNITION)</h2>
+    <p>앱은 걸음 수를 세기 위해서만 신체 활동 권한을 요청합니다(Android 10 이상). 기기 내장 걸음 센서(TYPE_STEP_COUNTER) 또는 가속도계의 움직임 값으로 걸음을 세며, 센서 값은 기기 안에서만 처리되고 외부로 전송하지 않습니다. 권한을 허용하지 않으면 걸음 수 측정은 동작하지 않지만, 설정·기록 확인·CSV 내보내기 등 나머지 기능은 사용할 수 있습니다.</p>
+
+    <h2>3. 권한 목록</h2>
+    <table>
+      <tr><th>신체 활동 (ACTIVITY_RECOGNITION)</th><td>걸음 수 측정(기기 내장 걸음 센서·가속도계)</td></tr>
+      <tr><th>알림 (POST_NOTIFICATIONS)</th><td>Android 13 이상 — 설정에서 켜는 포그라운드 걸음 알림 표시</td></tr>
+      <tr><th>포그라운드 서비스 (FOREGROUND_SERVICE, FOREGROUND_SERVICE_HEALTH)</th><td>포그라운드 알림을 켰을 때만 걸음 측정 서비스 실행</td></tr>
+      <tr><th>재부팅 알림 (RECEIVE_BOOT_COMPLETED)</th><td>기기 재부팅 후 홈 화면 위젯 갱신과 포그라운드 측정 재시작</td></tr>
+      <tr><th>인터넷 · 네트워크 상태 (INTERNET, ACCESS_NETWORK_STATE)</th><td>Google AdMob 배너 광고 로드</td></tr>
+      <tr><th>광고 ID (AD_ID)</th><td>Google AdMob 광고 게재·맞춤설정</td></tr>
+      <tr><th>인앱 결제 (com.android.vending.BILLING)</th><td>설정의 ‘광고 제거’ 1회성 인앱 상품(<code>remove_ads</code>)을 Google Play Billing으로 결제·복원</td></tr>
+    </table>
+    <div class="note">걸음 측정 자체는 오프라인으로 동작하며 인터넷 연결이 필요 없습니다. 앱은 위치 권한과 GPS를 사용하지 않습니다.</div>
+
+    <h2>4. 기기 내부 저장</h2>
+    <p>날짜별 걸음 수와 설정은 기기의 앱 전용 저장소(SharedPreferences)에만 보관됩니다. 홈 화면 위젯은 이 저장소의 오늘 걸음 수를 읽어 표시합니다. 이용자는 CSV 내보내기로 기록을 파일로 저장할 수 있고, 앱을 삭제하면 기기에 저장된 기록과 설정은 함께 지워집니다.</p>
+    <p><strong>광고 제거 인앱 결제 정보</strong>: 광고 제거 구매 여부와 구매 토큰을 기기 내부 저장소(SharedPreferences)에만 저장해 광고 숨김을 유지하고 구매를 자동 복원합니다. 결제·영수증·환불은 Google Play가 처리하며, 개발자는 결제 수단 정보를 받지 않고 이 정보를 서버로 보내지 않습니다.</p>
+
+    <h2>5. 광고 (Google AdMob)</h2>
+    <p>앱은 무료로 제공되며, 화면 하단에 Google AdMob 배너 광고가 표시됩니다. App 실행 시·화면 전환 시 전면광고는 게재하지 않습니다. Google 및 광고 파트너는 광고 게재·측정·맞춤설정을 위해 광고 ID, 기기 정보, 대략적인 위치(IP 기반) 등의 정보를 처리할 수 있습니다. 자세한 내용은 아래 문서를 참고해 주세요.</p>
+    <ul>
+      <li><a href="https://policies.google.com/privacy" rel="noopener">Google 개인정보처리방침</a></li>
+      <li><a href="https://policies.google.com/technologies/ads" rel="noopener">Google 광고 기술</a></li>
+    </ul>
+    <p>기기 설정(설정 → Google → 광고)에서 광고 ID를 재설정하거나 맞춤 광고를 끌 수 있습니다.</p>
+    <p>설정의 <strong>광고 제거</strong>(1회성 비소모성 인앱 상품 <code>remove_ads</code>, 기본 표시가 ₩2,900)를 구매하면 배너 광고가 더 이상 표시되지 않습니다. 결제·영수증·환불 처리는 Google Play(Google LLC)가 담당하며, 환불은 Google Play 환불 정책에 따릅니다. 구매 내역은 ‘구매 복원’으로 되살릴 수 있습니다.</p>
+
+    <h2>6. 건강 정보에 관한 안내</h2>
+    <p>이 앱은 걸음 수·거리·칼로리·걷기 시간을 참고용으로 추정해 보여 주는 활동 및 피트니스(운동 기록) 앱이며, 의료적 진단·치료·예방 목적의 기능을 제공하지 않습니다. Health Connect 등 외부 건강 데이터 서비스와 연동하지 않으며, 어떤 건강 데이터도 서버로 전송하지 않습니다.</p>
+
+    <h2>7. CSV 내보내기</h2>
+    <p>설정의 “CSV 내보내기”를 누르면 이용자의 기기 안에서 모든 날짜의 걸음 기록이 CSV 파일로 만들어져 기기의 다운로드 폴더(또는 앱 전용 저장소)에 저장됩니다. 이 파일은 이용자의 기기 밖으로 자동 전송되지 않습니다.</p>
+
+    <h2>8. 어린이의 개인정보</h2>
+    <p>앱은 만 14세 미만 어린이를 대상으로 하지 않으며, 어린이의 개인정보를 알면서 수집하지 않습니다.</p>
+
+    <h2>9. 방침의 변경</h2>
+    <p>이 방침이 바뀌면 이 페이지에 최신 내용과 시행일을 게시합니다. 중요한 변경이 있으면 앱 업데이트 노트에 함께 알립니다. 2026년 12월 29일 버전 1.0.0 첫 공개 시 인앱 결제(<code>remove_ads</code>)와 신체 활동 권한 고지를 포함했습니다.</p>
+
+    <h2>10. 문의</h2>
+    <p>운영자: psdus · 이메일: <a href="mailto:psdus0331@gmail.com">psdus0331@gmail.com</a> · <a href="contact.html">문의 페이지</a></p>
+
+    <footer>© 2026 초간단만보기 v1.0.0 · 시행일 2026년 12월 29일</footer>
+  </div>
+</div>
+</body>
+</html>
