@@ -23,7 +23,7 @@ import java.io.File
 import java.util.Locale
 
 /**
- * 10개 언어 리소스 · 앱 이름 · 브랜드 표기 0건 · locales_config · 실제 발급 AdMob ID 검증.
+ * 10개 언어 리소스 · 앱 이름 · 브랜드 표기 0건 · locales_config · 실제 발급 AdMob ID 검증 · 인앱 결제(Billing/remove_ads) 0건 검증.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -80,7 +80,7 @@ class BrandingAndLocaleTest {
     @Test
     fun noBannedBranding_inAnyLocaleStringResource() {
         val stringFields = R.string::class.java.declaredFields.map { it.getInt(null) as Int }
-        assertTrue("문자열 리소스가 충분히 많다", stringFields.size > 130)
+        assertTrue("문자열 리소스가 충분히 많다", stringFields.size > 110)
         val hits = ArrayList<String>()
         for (tag in locales) {
             val c = localized(tag)
@@ -112,9 +112,9 @@ class BrandingAndLocaleTest {
         }
         val extras = listOf(
             File(srcRoot, "README.md"),
-            File("/workspace/downloads/pedometer-store-v1.0.0/playstore_listings_10lang.json"),
-            File("/workspace/downloads/pedometer-store-v1.0.0/playstore_listings_10lang.md"),
-            File("/workspace/downloads/pedometer-store-v1.0.0/NOTES.md"),
+            File("/workspace/downloads/pedometer-store-v1.0.1/playstore_listings_10lang.json"),
+            File("/workspace/downloads/pedometer-store-v1.0.1/playstore_listings_10lang.md"),
+            File("/workspace/downloads/pedometer-store-v1.0.1/NOTES.md"),
         )
         for (f in extras) {
             if (f.isFile && containsBanned(f.readText(Charsets.UTF_8))) hits.add(f.path)
@@ -170,8 +170,6 @@ class BrandingAndLocaleTest {
             R.string.widget_description, R.string.widget_today_label, R.string.widget_goal_summary,
             R.string.notification_channel_name, R.string.notification_title, R.string.notification_text,
             R.string.notification_text_goal,
-            R.string.remove_ads_title, R.string.remove_ads_sub, R.string.remove_ads_button,
-            R.string.remove_ads_done_badge, R.string.remove_ads_restore,
         )
         for ((tag, expected) in expectedNames) {
             val c = localized(tag)
@@ -180,7 +178,7 @@ class BrandingAndLocaleTest {
             for (id in requiredKeys) {
                 assertTrue("non-blank $tag ${c.resources.getResourceEntryName(id)}", c.getString(id).isNotBlank())
             }
-            assertEquals("v1.0.0", c.getString(R.string.app_version_label))
+            assertEquals("v1.0.1", c.getString(R.string.app_version_label))
             assertTrue("pmc: $tag", c.getString(R.string.goal_option, "10,000").contains("10,000"))
             assertTrue("percent: $tag", c.getString(R.string.goal_percent_label, 62).contains("62"))
             if (tag != "en") {
@@ -208,7 +206,7 @@ class BrandingAndLocaleTest {
             "app_version_label", "operator_name", "contact_email", "app_package",
         )
         val defaultKeys = stringKeys(File(res, "values/strings.xml")) - untranslated
-        assertTrue("default keys > 130", defaultKeys.size > 130)
+        assertTrue("default keys > 110", defaultKeys.size > 110)
         val dirs = listOf("values-ko", "values-ja", "values-zh-rTW", "values-es", "values-pt-rBR", "values-de", "values-fr", "values-in", "values-vi")
         for (d in dirs) {
             val f = File(res, "$d/strings.xml")
@@ -243,6 +241,53 @@ class BrandingAndLocaleTest {
             }
         }
         return out
+    }
+
+    // ───────────── 인앱 결제(Billing / remove_ads) 0건 ─────────────
+
+    @Test
+    fun noBillingOrRemoveAds_anywhereInApp() {
+        val srcRoot = sourceRoot()
+        val manifest = File(srcRoot, "app/src/main/AndroidManifest.xml").readText(Charsets.UTF_8)
+        assertFalse("매니페스트에 BILLING 권한 없음", manifest.contains("com.android.vending.BILLING"))
+        assertFalse("매니페스트에 billingclient 없음", manifest.contains("billing", ignoreCase = true))
+
+        val gradle = File(srcRoot, "app/build.gradle.kts").readText(Charsets.UTF_8)
+        assertFalse("build.gradle 에 billingclient 없음", gradle.contains("billing", ignoreCase = true))
+        assertTrue("버전 1.0.1", gradle.contains("versionName = \"1.0.1\""))
+        assertTrue("버전코드 2", gradle.contains("versionCode = 2"))
+        assertTrue("AdMob 실제 앱 ID 유지", gradle.contains("ca-app-pub-4656291081553950~5422070105"))
+
+        val bannedTokens = listOf("billingclient", "BillingManager", "AdFreeStore", "remove_ads", "billing_enabled", "com.android.vending.BILLING")
+        val hits = ArrayList<String>()
+        val mainDirs = listOf(File(srcRoot, "app/src/main"), File(srcRoot, "app/src/debug"))
+        for (dir in mainDirs) {
+            if (!dir.isDirectory) continue
+            dir.walkTopDown().filter { it.isFile && (it.extension == "kt" || it.extension == "xml") }.forEach { f ->
+                val text = f.readText(Charsets.UTF_8)
+                for (t in bannedTokens) if (text.contains(t, ignoreCase = true)) hits.add("${f.name}: $t")
+            }
+        }
+        assertTrue("앱 소스에 결제 흔적: $hits", hits.isEmpty())
+
+        val stringFields = R.string::class.java.declaredFields.map { it.name }
+        assertTrue("remove_ads 문자열 리소스 0건", stringFields.none { it.contains("remove_ads", ignoreCase = true) })
+        val ctx = ApplicationProvider.getApplicationContext<Context>()
+        assertEquals("billing_enabled 불리언 0건", 0, ctx.resources.getIdentifier("billing_enabled", "bool", ctx.packageName))
+
+        val docsDir = File(srcRoot, "docs")
+        val docHits = ArrayList<String>()
+        docsDir.walkTopDown().filter { it.isFile && it.extension == "html" }.forEach { f ->
+            val text = f.readText(Charsets.UTF_8)
+            for (t in listOf("remove_ads", "billing", "인앱 결제", "인앱결제", "광고 제거", "구매 복원")) {
+                if (text.contains(t, ignoreCase = true)) docHits.add("${f.name}: $t")
+            }
+        }
+        assertTrue("공개 문서에 결제 조항: $docHits", docHits.isEmpty())
+        val readme = File(srcRoot, "README.md").readText(Charsets.UTF_8)
+        for (t in listOf("remove_ads", "billing", "인앱 결제", "광고 제거")) {
+            assertFalse("README 에 $t 없음", readme.contains(t, ignoreCase = true))
+        }
     }
 
     @Test

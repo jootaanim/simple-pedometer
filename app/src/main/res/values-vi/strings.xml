@@ -118,23 +118,4 @@
     <string name="notification_title">Máy Đếm Bước đang đếm</string>
     <string name="notification_text">Hôm nay %1$s bước · %2$d%% mục tiêu</string>
     <string name="notification_text_goal">Hôm nay %1$s bước · đạt mục tiêu!</string>
-    <string name="remove_ads_title">Xóa quảng cáo</string>
-    <string name="remove_ads_sub">Chỉ cần mua một lần, quảng cáo sẽ biến mất vĩnh viễn trên tài khoản Google này. Nếu cài lại ứng dụng, hãy dùng Khôi phục giao dịch để lấy lại.</string>
-    <string name="remove_ads_button">Xóa quảng cáo · %1$s</string>
-    <string name="remove_ads_done_badge">Đã xóa quảng cáo ✓</string>
-    <string name="remove_ads_done_sub">Quảng cáo không còn hiển thị nữa.</string>
-    <string name="remove_ads_restore">Khôi phục giao dịch</string>
-    <string name="remove_ads_play_note">Thanh toán được xử lý qua Google Play.</string>
-    <string name="remove_ads_status_connecting">Đang kết nối với Google Play…</string>
-    <string name="remove_ads_status_connected">Đã kết nối với Google Play.</string>
-    <string name="remove_ads_status_unavailable">Google Play hiện không khả dụng. Vui lòng thử lại sau giây lát.</string>
-    <string name="remove_ads_status_product_unavailable">Không thể tải mục xóa quảng cáo. Vui lòng thử lại sau giây lát.</string>
-    <string name="remove_ads_status_purchasing">Đang mở màn hình thanh toán…</string>
-    <string name="remove_ads_status_pending">Giao dịch đang chờ phê duyệt. Quảng cáo sẽ biến mất khi được duyệt.</string>
-    <string name="remove_ads_status_purchased">Đã xóa quảng cáo.</string>
-    <string name="remove_ads_status_restored">Đã khôi phục giao dịch.</string>
-    <string name="remove_ads_status_restore_empty">Không tìm thấy giao dịch nào để khôi phục.</string>
-    <string name="remove_ads_status_canceled">Đã hủy giao dịch.</string>
-    <string name="remove_ads_status_failed">Không thể hoàn tất giao dịch. Vui lòng thử lại sau giây lát.</string>
-    <string name="remove_ads_status_already_owned">Bạn đã sở hữu mục này. Đang tải giao dịch…</string>
 </resources>

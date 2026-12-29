@@ -118,23 +118,4 @@
     <string name="notification_title">Podomètre Simple en marche</string>
     <string name="notification_text">Aujourd\'hui %1$s pas · %2$d%% de l\'objectif</string>
     <string name="notification_text_goal">Aujourd\'hui %1$s pas · objectif atteint !</string>
-    <string name="remove_ads_title">Supprimer les publicités</string>
-    <string name="remove_ads_sub">Un seul achat supprime définitivement les publicités pour ce compte Google. Si vous réinstallez l\'application, utilisez « Restaurer l\'achat » pour le récupérer.</string>
-    <string name="remove_ads_button">Supprimer les publicités · %1$s</string>
-    <string name="remove_ads_done_badge">Publicités supprimées ✓</string>
-    <string name="remove_ads_done_sub">Les publicités ne sont plus affichées.</string>
-    <string name="remove_ads_restore">Restaurer l\'achat</string>
-    <string name="remove_ads_play_note">Le paiement est traité par Google Play.</string>
-    <string name="remove_ads_status_connecting">Connexion à Google Play…</string>
-    <string name="remove_ads_status_connected">Connecté à Google Play.</string>
-    <string name="remove_ads_status_unavailable">Google Play n\'est pas disponible pour le moment. Réessayez dans un instant.</string>
-    <string name="remove_ads_status_product_unavailable">Impossible de charger l\'article Supprimer les publicités. Réessayez dans un instant.</string>
-    <string name="remove_ads_status_purchasing">Ouverture de l\'écran de paiement…</string>
-    <string name="remove_ads_status_pending">Le paiement est en attente de validation. Les publicités disparaîtront une fois validé.</string>
-    <string name="remove_ads_status_purchased">Publicités supprimées.</string>
-    <string name="remove_ads_status_restored">Achat restauré.</string>
-    <string name="remove_ads_status_restore_empty">Aucun achat à restaurer n\'a été trouvé.</string>
-    <string name="remove_ads_status_canceled">Achat annulé.</string>
-    <string name="remove_ads_status_failed">L\'achat n\'a pas pu être finalisé. Réessayez dans un instant.</string>
-    <string name="remove_ads_status_already_owned">Vous possédez déjà cet article. Chargement de votre achat…</string>
 </resources>

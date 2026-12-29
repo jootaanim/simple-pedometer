@@ -4,13 +4,12 @@
 GPS 를 쓰지 않고 기기 내장 걸음 센서(TYPE_STEP_COUNTER)만 사용해 배터리를 아끼고, 센서가 없는 기기는 가속도계 리듬 필터로 걸음을 셉니다.
 
 - 패키지명: `com.jootaanim.pedometer`
-- 버전: `1.0.0` (versionCode 1)
+- 버전: `1.0.1` (versionCode 2) — 무료 + AdMob 배너 광고 전용
 - 최소 지원: Android 8.0 (API 26) / targetSdk 36
 - 언어: 한국어·영어·일본어·중국어 번체·스페인어·포르투갈어(브라질)·독일어·프랑스어·인도네시아어·베트남어 (10개 언어 + 영어 폴백)
 - 광고: 하단 **Google AdMob 배너** (릴리스 앱 ID `ca-app-pub-4656291081553950~5422070105` · `banner_main` `ca-app-pub-4656291081553950/6160436707` / 디버그 빌드는 Google 공식 테스트 ID)
-- **광고 제거 인앱 결제**: 설정 맨 위의 **광고 제거** 카드에서 1회성 비소모성 상품 `remove_ads`(기본 표시가 ₩2,900, Play 연결 시 `formattedPrice` 실시간 사용)를 Google Play Billing(`billing-ktx:8.3.0`)으로 구매합니다. **구매 복원** 버튼과 앱 시작·복귀 시 `queryPurchasesAsync(INAPP)` 자동 복원을 지원하며, 승인되지 않은 구매는 `acknowledgePurchase`로 즉시 승인합니다. 구매가 확인되면 하단 배너 슬롯을 즉시 숨기고(높이 0) 기존 `AdView`를 `destroy`하며 재로드를 막고(`SharedPreferences("billing_prefs")` 캐시로 오프라인·재시작 뒤에도 유지), **`광고 제거 완료 ✓`** 배지를 보여 줍니다. 환불·취소로 구매 내역이 사라진 것이 확인되면 광고를 다시 표시합니다. 결제 UI 는 `res/values/bools.xml` 의 `billing_enabled`(스토어용 `true`, 광고 없는 개인용 빌드는 `false`)로 분리합니다.
 - 저장: 날짜별 걸음 수와 설정은 **기기 내부(SharedPreferences)에만 저장** — 계정·로그인·서버 없음
-- 권한: `ACTIVITY_RECOGNITION`(Android 10+ 런타임) · `POST_NOTIFICATIONS`(Android 13+ 런타임) · `FOREGROUND_SERVICE`/`FOREGROUND_SERVICE_HEALTH` · `RECEIVE_BOOT_COMPLETED` · AdMob 용 `INTERNET`/`ACCESS_NETWORK_STATE`/`AD_ID` · `com.android.vending.BILLING`. **위치 권한·GPS 미사용**.
+- 권한: `ACTIVITY_RECOGNITION`(Android 10+ 런타임) · `POST_NOTIFICATIONS`(Android 13+ 런타임) · `FOREGROUND_SERVICE`/`FOREGROUND_SERVICE_HEALTH` · `RECEIVE_BOOT_COMPLETED` · AdMob 용 `INTERNET`/`ACCESS_NETWORK_STATE`/`AD_ID`. **위치 권한·GPS 미사용**. 유료 상품·결제 권한 없음.
 
 ## 주요 기능
 
@@ -35,7 +34,6 @@ GPS 를 쓰지 않고 기기 내장 걸음 센서(TYPE_STEP_COUNTER)만 사용�
 - **목표 달성 배지 6종**: 첫 걸음 · 첫 목표 달성 · 3일 연속 · 7일 연속 · 7일 기록 · 누적 10만 걸음 + 총 달성 일수·연속 달성 일수
 
 ### 4) 설정 탭 (`SettingsScreen.kt`)
-- **광고 제거(인앱 결제)** 카드: 제목·안내·`광고 제거 · ₩2,900` 버튼·`구매 복원` 버튼·Google Play 결제 안내·상태 문구, 구매 후 `광고 제거 완료 ✓` 배지
 - 측정: 포그라운드 알림 스위치, 걸음 민감도(낮음·보통·높음)
 - 목표 · 신체: 일일 목표, 보폭(55~85 cm), 체중(45~90 kg)
 - 화면: 앱 언어(시스템 + 10개 언어), 테마(시스템·라이트·다크)
@@ -62,7 +60,7 @@ app/src/main/java/com/jootaanim/pedometer/
   MainActivity.kt          진입 Activity, 3단 레이아웃, 3탭, 권한·센서, 설정 다이얼로그, 언어·테마, AdMob
   TodayScreen.kt           오늘 탭(목표 링 카드·통계·권한 카드)
   HistoryScreen.kt         기록 탭(기간 선택·그래프·요약·목표 설정·배지) + HistoryData
-  SettingsScreen.kt        설정 탭(광고 제거 카드·측정·목표·화면·CSV·정보) + 문의하기 다이얼로그
+  SettingsScreen.kt        설정 탭(측정·목표·화면·CSV·정보) + 문의하기 다이얼로그
   GoalRingView.kt          원형 목표 달성 링 커스텀 뷰
   HistoryChartView.kt      일/주/월 막대 그래프 커스텀 뷰
   PedometerMath.kt         거리·칼로리·걷기 시간·달성률·연속 달성·주/월 집계·배지
@@ -73,8 +71,6 @@ app/src/main/java/com/jootaanim/pedometer/
   PedometerWidgetProvider.kt  홈 화면 위젯(4×1)
   BootReceiver.kt          부팅 후 위젯 갱신·측정 재시작
   CsvExporter.kt           CSV 생성·내보내기(MediaStore / 앱 전용 폴더)
-  BillingManager.kt        Google Play Billing 8.3.0 — remove_ads 결제·복원·승인
-  AdFreeStore.kt           광고 제거 상태 로컬 캐시
   Ui.kt                    공통 UI 헬퍼(카드·버튼·타입·플로우 레이아웃)
 tools/
   gen_strings.py           문자열 리소스 10개 언어 생성기 (실제 AdMob·URL·버전 고정값 포함)

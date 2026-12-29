@@ -118,23 +118,4 @@
     <string name="notification_title">簡易計步器 計步中</string>
     <string name="notification_text">今日 %1$s 步・目標 %2$d%%</string>
     <string name="notification_text_goal">今日 %1$s 步・達成目標！</string>
-    <string name="remove_ads_title">移除廣告</string>
-    <string name="remove_ads_sub">購買一次後，這個 Google 帳號將永久不再顯示廣告。重新安裝 App 後，也可以用「恢復購買」找回。</string>
-    <string name="remove_ads_button">移除廣告 · %1$s</string>
-    <string name="remove_ads_done_badge">已移除廣告 ✓</string>
-    <string name="remove_ads_done_sub">不再顯示廣告。</string>
-    <string name="remove_ads_restore">恢復購買</string>
-    <string name="remove_ads_play_note">付款由 Google Play 處理。</string>
-    <string name="remove_ads_status_connecting">正在連線至 Google Play…</string>
-    <string name="remove_ads_status_connected">已連線至 Google Play。</string>
-    <string name="remove_ads_status_unavailable">目前無法連線至 Google Play，請稍後再試。</string>
-    <string name="remove_ads_status_product_unavailable">目前無法載入移除廣告商品，請稍後再試。</string>
-    <string name="remove_ads_status_purchasing">正在開啟付款畫面…</string>
-    <string name="remove_ads_status_pending">正在等待付款核准，核准後廣告會自動消失。</string>
-    <string name="remove_ads_status_purchased">已移除廣告。</string>
-    <string name="remove_ads_status_restored">已恢復先前的購買。</string>
-    <string name="remove_ads_status_restore_empty">沒有可恢復的購買紀錄。</string>
-    <string name="remove_ads_status_canceled">已取消購買。</string>
-    <string name="remove_ads_status_failed">無法完成購買，請稍後再試。</string>
-    <string name="remove_ads_status_already_owned">您已經購買此商品，正在載入購買紀錄…</string>
 </resources>

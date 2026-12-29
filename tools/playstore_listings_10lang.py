@@ -9,12 +9,12 @@
 import json
 import os
 
-STORE = "/workspace/downloads/pedometer-store-v1.0.0"
+STORE = "/workspace/downloads/pedometer-store-v1.0.1"
 OUT_JSON = os.path.join(STORE, "playstore_listings_10lang.json")
 OUT_MD = os.path.join(STORE, "playstore_listings_10lang.md")
 PKG = "com.jootaanim.pedometer"
-VERSION = "1.0.0"
-VERSION_CODE = 1
+VERSION = "1.0.1"
+VERSION_CODE = 2
 PRIVACY = "https://jootaanim.github.io/simple-pedometer/privacy-policy.html"
 CONTACT = "https://jootaanim.github.io/simple-pedometer/contact.html"
 EMAIL = "psdus0331@gmail.com"
@@ -57,7 +57,7 @@ GPS 를 쓰지 않고 기기 내장 걸음 센서만 사용해 배터리를 아�
 
 ■ 개인정보와 저장
 • 걸음 기록과 설정은 기기 안에만 저장되며 서버로 전송하지 않아요
-• 화면 아래 Google AdMob 배너 광고가 표시되고, 설정에서 1회성 인앱 결제(₩2,900)로 광고를 영구히 없앨 수 있어요
+• 화면 아래 Google AdMob 배너 광고만 표시돼요 — 앱은 모든 기능을 무료로 쓸 수 있어요
 • 걸음 수·거리·칼로리·걷기 시간은 참고용 추정치이며 의료적 진단·치료 목적으로 쓰이지 않아요
 • 개인정보처리방침: """ + PRIVACY + """
 
@@ -100,7 +100,7 @@ It counts steps with your phone's built-in step sensor and never uses GPS, so it
 
 ■ Privacy & storage
 • Step records and settings stay on your device only — nothing is sent to a server
-• A Google AdMob banner is shown at the bottom; remove ads permanently with a one-time in-app purchase (₩2,900)
+• Only a Google AdMob banner is shown at the bottom — every feature is free
 • Steps, distance, calories and walking time are reference estimates, not medical diagnosis or treatment
 • Privacy policy: """ + PRIVACY + """
 
@@ -143,7 +143,7 @@ GPS を使わず端末内蔵の歩数センサーだけを使うので電池に�
 
 ■ プライバシーと保存
 • 歩数記録と設定は端末内にのみ保存し、サーバーへ送信しません
-• 画面下部に Google AdMob のバナー広告が表示され、設定から1回限りのアプリ内購入(₩2,900)で広告を永久に削除できます
+• 画面下部には Google AdMob のバナー広告のみ表示されます — すべての機能を無料で使えます
 • 歩数・距離・カロリー・歩行時間は参考値であり、医療的な診断・治療目的ではありません
 • プライバシーポリシー: """ + PRIVACY + """
 
@@ -186,7 +186,7 @@ ZH_FULL = """不須登入、沒有全螢幕廣告，用大大的數字與圓形�
 
 ■ 隱私與儲存
 • 步數紀錄與設定只儲存在裝置內，不會傳送到伺服器
-• 畫面下方顯示 Google AdMob 橫幅廣告，可於設定中透過一次性應用程式內購買(₩2,900)永久移除廣告
+• 畫面下方僅顯示 Google AdMob 橫幅廣告 — 所有功能皆可免費使用
 • 步數、距離、卡路里、步行時間僅供參考，不用於醫療診斷或治療
 • 隱私權政策: """ + PRIVACY + """
 
@@ -229,7 +229,7 @@ Cuenta los pasos con el sensor integrado del teléfono y no usa GPS, así que ah
 
 ■ Privacidad y almacenamiento
 • Los registros y ajustes se guardan solo en tu dispositivo, nunca en un servidor
-• Se muestra un banner de Google AdMob abajo; elimina los anuncios para siempre con una compra única (₩2,900)
+• Solo se muestra un banner de Google AdMob abajo: todas las funciones son gratis
 • Pasos, distancia, calorías y tiempo son estimaciones de referencia, no diagnóstico ni tratamiento médico
 • Política de privacidad: """ + PRIVACY + """
 
@@ -272,7 +272,7 @@ Conta os passos com o sensor interno do aparelho e não usa GPS, então economiz
 
 ■ Privacidade e armazenamento
 • Registros e configurações ficam só no seu aparelho, nada é enviado a servidores
-• Um banner do Google AdMob aparece na parte inferior; remova os anúncios para sempre com uma compra única (₩2,900)
+• Apenas um banner do Google AdMob aparece na parte inferior: todos os recursos são grátis
 • Passos, distância, calorias e tempo são estimativas de referência, não diagnóstico ou tratamento médico
 • Política de privacidade: """ + PRIVACY + """
 
@@ -315,7 +315,7 @@ Er zählt mit dem eingebauten Schrittsensor des Telefons und nutzt kein GPS, sch
 
 ■ Datenschutz & Speicherung
 • Schrittaufzeichnungen und Einstellungen bleiben nur auf dem Gerät, nichts wird an Server gesendet
-• Unten wird ein Google AdMob-Banner angezeigt; Werbung mit einmaligem Kauf (₩2,900) dauerhaft entfernen
+• Unten wird nur ein Google AdMob-Banner angezeigt – alle Funktionen sind kostenlos
 • Schritte, Distanz, Kalorien und Gehzeit sind Schätzwerte zur Orientierung, keine medizinische Diagnose
 • Datenschutzerklärung: """ + PRIVACY + """
 
@@ -358,7 +358,7 @@ Il compte les pas avec le capteur intégré du téléphone et n'utilise pas le G
 
 ■ Confidentialité et stockage
 • Les relevés et réglages restent uniquement sur l'appareil, rien n'est envoyé à un serveur
-• Une bannière Google AdMob est affichée en bas ; supprimez les publicités définitivement par un achat unique (₩2,900)
+• Seule une bannière Google AdMob s'affiche en bas — toutes les fonctions sont gratuites
 • Pas, distance, calories et temps sont des estimations indicatives, pas un diagnostic médical
 • Politique de confidentialité : """ + PRIVACY + """
 
@@ -401,7 +401,7 @@ Menghitung langkah memakai sensor langkah bawaan ponsel dan tidak memakai GPS, j
 
 ■ Privasi & penyimpanan
 • Catatan langkah dan pengaturan hanya tersimpan di perangkat, tidak dikirim ke server
-• Spanduk Google AdMob tampil di bawah; hapus iklan selamanya dengan pembelian sekali bayar (₩2,900)
+• Hanya spanduk Google AdMob yang tampil di bagian bawah — semua fitur gratis
 • Langkah, jarak, kalori, dan waktu jalan adalah perkiraan referensi, bukan diagnosis atau pengobatan medis
 • Kebijakan privasi: """ + PRIVACY + """
 
@@ -444,7 +444,7 @@ VI_FULL = """Máy Đếm Bước Đơn Giản là ứng dụng đếm bước mi
 
 ■ Quyền riêng tư & lưu trữ
 • Dữ liệu bước và cài đặt chỉ lưu trên thiết bị, không gửi lên máy chủ
-• Biểu ngữ Google AdMob hiển thị ở cuối màn hình; mua một lần (₩2,900) để xóa quảng cáo vĩnh viễn
+• Chỉ có biểu ngữ Google AdMob ở cuối màn hình — mọi tính năng đều miễn phí
 • Số bước, quãng đường, calo và thời gian chỉ là ước tính tham khảo, không dùng cho chẩn đoán hay điều trị y tế
 • Chính sách quyền riêng tư: """ + PRIVACY + """
 
@@ -456,70 +456,70 @@ LISTINGS = [
         "title": "초간단만보기 - 만보기무료어플, 걸음수 측정기",
         "short_description": "로그인·전면광고 없이 GPS 없이 배터리 절약. 오늘 걸음·목표 링·기록 그래프·위젯 무료 만보기.",
         "full_description": KO_FULL,
-        "release_notes": "v1.0.0 첫 출시 — 오늘 걸음 수 원형 목표 링, 거리·칼로리·걷기 시간, 일·주·월 기록 그래프, 목표 배지, 홈 화면 위젯, 포그라운드 알림, CSV 내보내기 무료, 광고 제거 인앱 결제, 10개 언어",
+        "release_notes": "v1.0.1 첫 출시 — 오늘 걸음 수 원형 목표 링, 거리·칼로리·걷기 시간, 일·주·월 기록 그래프, 목표 배지, 홈 화면 위젯, 포그라운드 알림, CSV 내보내기 무료, 10개 언어 (무료 · 배너 광고만)",
     },
     {
         "locale": "en-US", "language": "en",
         "title": "Simple Pedometer: Step Counter",
         "short_description": "Free step counter: no login, no full-screen ads. No GPS. Goal ring & widget.",
         "full_description": EN_FULL,
-        "release_notes": "v1.0.0 first release — today's steps with a goal ring, distance/calories/walking time, daily-weekly-monthly charts, goal badges, home widget, foreground notification, free CSV export, remove-ads IAP, 10 languages",
+        "release_notes": "v1.0.1 first release — today's steps with a goal ring, distance/calories/walking time, daily-weekly-monthly charts, goal badges, home widget, foreground notification, free CSV export, 10 languages (free, banner ads only)",
     },
     {
         "locale": "ja-JP", "language": "ja",
         "title": "シンプル万歩計 - 歩数計・歩数カウンター",
         "short_description": "ログイン・全画面広告なし。GPSなしで省電力な無料万歩計。目標リング・記録グラフ・ウィジェット。",
         "full_description": JA_FULL,
-        "release_notes": "v1.0.0 初回リリース — 今日の歩数と目標リング、距離・カロリー・歩行時間、日・週・月グラフ、目標バッジ、ホームウィジェット、常時通知、CSV書き出し無料、広告削除アプリ内課金、10言語対応",
+        "release_notes": "v1.0.1 初回リリース — 今日の歩数と目標リング、距離・カロリー・歩行時間、日・週・月グラフ、目標バッジ、ホームウィジェット、常時通知、CSV書き出し無料、10言語対応 (無料・バナー広告のみ)",
     },
     {
         "locale": "zh-TW", "language": "zh-TW",
         "title": "簡易計步器 - 免費計步器・步數追蹤",
         "short_description": "免登入、無全螢幕廣告的免費計步器。不需GPS超省電，目標環、記錄圖表、主畫面小工具。",
         "full_description": ZH_FULL,
-        "release_notes": "v1.0.0 首次推出 — 今日步數與圓形目標環、距離・卡路里・步行時間、每日/每週/每月圖表、目標徽章、主畫面小工具、常駐通知、免費匯出 CSV、移除廣告內購、支援 10 種語言",
+        "release_notes": "v1.0.1 首次推出 — 今日步數與圓形目標環、距離・卡路里・步行時間、每日/每週/每月圖表、目標徽章、主畫面小工具、常駐通知、免費匯出 CSV、支援 10 種語言 (免費・僅橫幅廣告)",
     },
     {
         "locale": "es-ES", "language": "es",
         "title": "Podómetro Simple - Pasos",
         "short_description": "Podómetro gratis, sin anuncios a pantalla completa. Sin GPS. Anillo y widget.",
         "full_description": ES_FULL,
-        "release_notes": "v1.0.0 primera versión — pasos de hoy con anillo de meta, distancia/calorías/tiempo, gráficas diaria-semanal-mensual, insignias, widget, notificación fija, exportar CSV gratis, compra para quitar anuncios, 10 idiomas",
+        "release_notes": "v1.0.1 primera versión — pasos de hoy con anillo de meta, distancia/calorías/tiempo, gráficas diaria-semanal-mensual, insignias, widget, notificación fija, exportar CSV gratis, 10 idiomas (gratis, solo banner)",
     },
     {
         "locale": "pt-BR", "language": "pt-BR",
         "title": "Pedômetro Simples - Passos",
         "short_description": "Pedômetro grátis, sem anúncios em tela cheia. Sem GPS. Anel, gráficos, widget.",
         "full_description": PT_FULL,
-        "release_notes": "v1.0.0 primeiro lançamento — passos de hoje com anel de meta, distância/calorias/tempo, gráficos diário-semanal-mensal, selos, widget, notificação fixa, exportar CSV grátis, compra para remover anúncios, 10 idiomas",
+        "release_notes": "v1.0.1 primeiro lançamento — passos de hoje com anel de meta, distância/calorias/tempo, gráficos diário-semanal-mensal, selos, widget, notificação fixa, exportar CSV grátis, 10 idiomas (grátis, só banner)",
     },
     {
         "locale": "de-DE", "language": "de",
         "title": "Einfacher Schrittzähler",
         "short_description": "Kostenloser Schrittzähler, keine Anmeldung, keine Vollbildwerbung. Ohne GPS.",
         "full_description": DE_FULL,
-        "release_notes": "v1.0.0 erste Version — heutige Schritte mit Zielring, Distanz/Kalorien/Gehzeit, Tages-/Wochen-/Monatsdiagramme, Ziel-Abzeichen, Widget, Dauerbenachrichtigung, CSV-Export kostenlos, Werbung entfernen als Kauf, 10 Sprachen",
+        "release_notes": "v1.0.1 erste Version — heutige Schritte mit Zielring, Distanz/Kalorien/Gehzeit, Tages-/Wochen-/Monatsdiagramme, Ziel-Abzeichen, Widget, Dauerbenachrichtigung, CSV-Export kostenlos, 10 Sprachen (kostenlos, nur Banner)",
     },
     {
         "locale": "fr-FR", "language": "fr",
         "title": "Podomètre Simple - Pas",
         "short_description": "Podomètre gratuit, sans inscription ni pub plein écran. Sans GPS. Anneau.",
         "full_description": FR_FULL,
-        "release_notes": "v1.0.0 première version — pas du jour avec anneau d'objectif, distance/calories/temps, graphiques jour-semaine-mois, badges, widget, notification permanente, export CSV gratuit, achat sans pub, 10 langues",
+        "release_notes": "v1.0.1 première version — pas du jour avec anneau d'objectif, distance/calories/temps, graphiques jour-semaine-mois, badges, widget, notification permanente, export CSV gratuit, 10 langues (gratuit, bannière uniquement)",
     },
     {
         "locale": "id-ID", "language": "id",
         "title": "Penghitung Langkah Sederhana",
         "short_description": "Pedometer gratis tanpa daftar & iklan layar penuh. Tanpa GPS. Cincin target.",
         "full_description": ID_FULL,
-        "release_notes": "v1.0.0 rilis pertama — langkah hari ini dengan cincin target, jarak/kalori/waktu jalan, grafik harian-mingguan-bulanan, lencana, widget, notifikasi tetap, ekspor CSV gratis, beli hapus iklan, 10 bahasa",
+        "release_notes": "v1.0.1 rilis pertama — langkah hari ini dengan cincin target, jarak/kalori/waktu jalan, grafik harian-mingguan-bulanan, lencana, widget, notifikasi tetap, ekspor CSV gratis, 10 bahasa (gratis, hanya banner)",
     },
     {
         "locale": "vi-VN", "language": "vi",
         "title": "Máy Đếm Bước Đơn Giản",
         "short_description": "Máy đếm bước miễn phí, không đăng ký, không quảng cáo toàn màn hình. Không GPS.",
         "full_description": VI_FULL,
-        "release_notes": "v1.0.0 phát hành đầu tiên — bước hôm nay với vòng mục tiêu, quãng đường/calo/thời gian, biểu đồ ngày-tuần-tháng, huy hiệu, tiện ích, thông báo thường trực, xuất CSV miễn phí, mua xóa quảng cáo, 10 ngôn ngữ",
+        "release_notes": "v1.0.1 phát hành đầu tiên — bước hôm nay với vòng mục tiêu, quãng đường/calo/thời gian, biểu đồ ngày-tuần-tháng, huy hiệu, tiện ích, thông báo thường trực, xuất CSV miễn phí, 10 ngôn ngữ (miễn phí, chỉ biểu ngữ)",
     },
 ]
 
@@ -550,7 +550,7 @@ def main():
         "package": PKG,
         "version_name": VERSION,
         "version_code": VERSION_CODE,
-        "generated_on": "2026-12-29",
+        "generated_on": "2026-12-30",
         "primary_language": "ko-KR",
         "privacy_policy_url": PRIVACY,
         "contact_page_url": CONTACT,

@@ -118,23 +118,4 @@
     <string name="notification_title">Schrittzähler zählt</string>
     <string name="notification_text">Heute %1$s Schritte · %2$d%% des Ziels</string>
     <string name="notification_text_goal">Heute %1$s Schritte · Ziel erreicht!</string>
-    <string name="remove_ads_title">Werbung entfernen</string>
-    <string name="remove_ads_sub">Ein einmaliger Kauf entfernt die Werbung für dieses Google-Konto dauerhaft. Nach einer Neuinstallation kannst du sie mit „Kauf wiederherstellen“ zurückholen.</string>
-    <string name="remove_ads_button">Werbung entfernen · %1$s</string>
-    <string name="remove_ads_done_badge">Werbung entfernt ✓</string>
-    <string name="remove_ads_done_sub">Es wird keine Werbung mehr angezeigt.</string>
-    <string name="remove_ads_restore">Kauf wiederherstellen</string>
-    <string name="remove_ads_play_note">Die Zahlung wird über Google Play abgewickelt.</string>
-    <string name="remove_ads_status_connecting">Verbindung zu Google Play wird hergestellt…</string>
-    <string name="remove_ads_status_connected">Mit Google Play verbunden.</string>
-    <string name="remove_ads_status_unavailable">Google Play ist gerade nicht verfügbar. Bitte versuche es in Kürze erneut.</string>
-    <string name="remove_ads_status_product_unavailable">Das Werbung-entfernen-Produkt konnte nicht geladen werden. Bitte versuche es in Kürze erneut.</string>
-    <string name="remove_ads_status_purchasing">Zahlungsbildschirm wird geöffnet…</string>
-    <string name="remove_ads_status_pending">Deine Zahlung wartet auf die Freigabe. Sobald sie freigegeben ist, verschwindet die Werbung.</string>
-    <string name="remove_ads_status_purchased">Werbung entfernt.</string>
-    <string name="remove_ads_status_restored">Kauf wiederhergestellt.</string>
-    <string name="remove_ads_status_restore_empty">Kein Kauf zum Wiederherstellen gefunden.</string>
-    <string name="remove_ads_status_canceled">Kauf abgebrochen.</string>
-    <string name="remove_ads_status_failed">Der Kauf konnte nicht abgeschlossen werden. Bitte versuche es in Kürze erneut.</string>
-    <string name="remove_ads_status_already_owned">Du besitzt diesen Artikel bereits. Dein Kauf wird geladen…</string>
 </resources>

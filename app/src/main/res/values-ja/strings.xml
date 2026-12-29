@@ -118,23 +118,4 @@
     <string name="notification_title">シンプル万歩計 計測中</string>
     <string name="notification_text">今日 %1$s 歩・目標 %2$d%%</string>
     <string name="notification_text_goal">今日 %1$s 歩・目標達成！</string>
-    <string name="remove_ads_title">広告を削除</string>
-    <string name="remove_ads_sub">1回の購入で、この Google アカウントの広告が永久に表示されなくなります。アプリを再インストールしても「購入を復元」で戻せます。</string>
-    <string name="remove_ads_button">広告を削除 · %1$s</string>
-    <string name="remove_ads_done_badge">広告削除済み ✓</string>
-    <string name="remove_ads_done_sub">広告は表示されなくなりました。</string>
-    <string name="remove_ads_restore">購入を復元</string>
-    <string name="remove_ads_play_note">お支払いは Google Play で処理されます。</string>
-    <string name="remove_ads_status_connecting">Google Play に接続中…</string>
-    <string name="remove_ads_status_connected">Google Play に接続しました。</string>
-    <string name="remove_ads_status_unavailable">現在 Google Play に接続できません。しばらくしてからもう一度お試しください。</string>
-    <string name="remove_ads_status_product_unavailable">現在、広告削除アイテムを読み込めません。しばらくしてからもう一度お試しください。</string>
-    <string name="remove_ads_status_purchasing">お支払い画面を開いています…</string>
-    <string name="remove_ads_status_pending">購入を承認中です。承認されると広告が自動で消えます。</string>
-    <string name="remove_ads_status_purchased">広告の削除が完了しました。</string>
-    <string name="remove_ads_status_restored">以前の購入を復元しました。</string>
-    <string name="remove_ads_status_restore_empty">復元できる購入履歴がありません。</string>
-    <string name="remove_ads_status_canceled">購入がキャンセルされました。</string>
-    <string name="remove_ads_status_failed">購入を完了できませんでした。しばらくしてからもう一度お試しください。</string>
-    <string name="remove_ads_status_already_owned">すでに購入済みの商品です。購入履歴を読み込んでいます…</string>
 </resources>

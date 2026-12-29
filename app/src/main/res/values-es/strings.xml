@@ -118,23 +118,4 @@
     <string name="notification_title">Podómetro Simple midiendo</string>
     <string name="notification_text">Hoy %1$s pasos · %2$d%% de la meta</string>
     <string name="notification_text_goal">Hoy %1$s pasos · ¡meta lograda!</string>
-    <string name="remove_ads_title">Quitar anuncios</string>
-    <string name="remove_ads_sub">Con una sola compra, los anuncios desaparecen para siempre en esta cuenta de Google. Si reinstalas la app, puedes recuperarla con Restaurar compra.</string>
-    <string name="remove_ads_button">Quitar anuncios · %1$s</string>
-    <string name="remove_ads_done_badge">Anuncios quitados ✓</string>
-    <string name="remove_ads_done_sub">Los anuncios ya no se muestran.</string>
-    <string name="remove_ads_restore">Restaurar compra</string>
-    <string name="remove_ads_play_note">El pago se procesa a través de Google Play.</string>
-    <string name="remove_ads_status_connecting">Conectando con Google Play…</string>
-    <string name="remove_ads_status_connected">Conectado a Google Play.</string>
-    <string name="remove_ads_status_unavailable">Google Play no está disponible ahora mismo. Inténtalo de nuevo en unos instantes.</string>
-    <string name="remove_ads_status_product_unavailable">No se pudo cargar el artículo de quitar anuncios. Inténtalo de nuevo en unos instantes.</string>
-    <string name="remove_ads_status_purchasing">Abriendo la pantalla de pago…</string>
-    <string name="remove_ads_status_pending">El pago está pendiente de aprobación. Los anuncios desaparecerán cuando se apruebe.</string>
-    <string name="remove_ads_status_purchased">Anuncios quitados.</string>
-    <string name="remove_ads_status_restored">Compra restaurada.</string>
-    <string name="remove_ads_status_restore_empty">No se encontró ninguna compra para restaurar.</string>
-    <string name="remove_ads_status_canceled">Compra cancelada.</string>
-    <string name="remove_ads_status_failed">No se pudo completar la compra. Inténtalo de nuevo en unos instantes.</string>
-    <string name="remove_ads_status_already_owned">Ya tienes este artículo. Cargando tu compra…</string>
 </resources>

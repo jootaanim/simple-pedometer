@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, "app", "src", "main", "res")
-OUT_STORE = "/workspace/downloads/pedometer-store-v1.0.0"
+OUT_STORE = "/workspace/downloads/pedometer-store-v1.0.1"
 SRC = "/workspace/downloads/pedometer-icons/03-coral-progress-walk.png"
 PREVIEW_DIR = "/workspace/tmp/pedometer-icon-preview"
 

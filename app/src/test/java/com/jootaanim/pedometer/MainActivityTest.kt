@@ -436,12 +436,33 @@ class MainActivityTest {
         assertEquals("65 kg", textOf(act, "row_weight_value"))
         assertEquals("시스템 기본", textOf(act, "row_language_value"))
         assertEquals("시스템 설정 따르기", textOf(act, "row_theme_value"))
-        assertEquals("v1.0.0", textOf(act, "row_version_value"))
+        assertEquals("v1.0.1", textOf(act, "row_version_value"))
         assertEquals("모든 날짜 기록", textOf(act, "row_csv_export_value"))
         val texts = textsOf(act.window.decorView)
         assertTrue(texts.any { it.contains("기기 안에만 저장") })
         assertTrue(texts.any { it.contains("Google AdMob") })
         assertTrue(texts.any { it.contains("CSV 내보내기") })
+        // 광고 전용 빌드 — 설정 맨 위에 인앱 결제(광고 제거) 카드가 없다
+        assertNull(find(act, "remove_ads_card"))
+        assertNull(find(act, "remove_ads_price_btn"))
+        assertNull(find(act, "remove_ads_restore_btn"))
+        assertTrue(texts.none { it.contains("광고 제거") || it.contains("구매 복원") || it.contains("결제") })
+    }
+
+    @Test
+    fun adOnlyBuild_bannerWorks_andSettingsHasNoPurchaseUi() {
+        grantActivity()
+        val act = launch()
+        // 배너 슬롯은 광고 로드 시 본문 위 전용 줄로 펼쳐진다
+        layoutFull(act)
+        act.showMockBanner(60)
+        layoutFull(act)
+        assertEquals(View.VISIBLE, act.bannerSlot.visibility)
+        assertTrue(act.bannerSlot.height > 0)
+        act.selectTab(MainActivity.TAB_SETTINGS)
+        idle()
+        val texts = textsOf(act.window.decorView)
+        assertTrue(texts.none { it.contains("₩2,900") || it.contains("Google Play") })
     }
 
     @Test
@@ -564,7 +585,7 @@ class MainActivityTest {
         assertTrue(texts.contains("문의하기 · 앱 정보"))
         assertTrue(texts.contains("psdus"))
         assertTrue(texts.contains("psdus0331@gmail.com"))
-        assertTrue(texts.contains("초간단만보기 · v1.0.0"))
+        assertTrue(texts.contains("초간단만보기 · v1.0.1"))
 
         // 이메일 복사
         findTagIn(decor, "contact_copy")!!.performClick()
