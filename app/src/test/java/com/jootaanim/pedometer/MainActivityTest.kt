@@ -391,7 +391,11 @@ class MainActivityTest {
         val monthChart = find(act, "history_chart") as HistoryChartView
         assertEquals(6, monthChart.bars.size)
         assertTrue(monthChart.bars.last().highlight)
-        assertEquals("12월", monthChart.bars.last().label)
+        // 마지막 막대는 ‘이번 달’ — 날짜에 따라 달라지므로 오늘 날짜의 월 표기와 비교한다.
+        val thisMonthLabel = LocalDate.now().month.getDisplayName(
+            java.time.format.TextStyle.SHORT, java.util.Locale.KOREA
+        )
+        assertEquals("이번 달 막대 라벨", thisMonthLabel, monthChart.bars.last().label)
 
         click(act, "period_day")
         assertEquals(7, (find(act, "history_chart") as HistoryChartView).bars.size)
@@ -436,8 +440,11 @@ class MainActivityTest {
         assertEquals("65 kg", textOf(act, "row_weight_value"))
         assertEquals("시스템 기본", textOf(act, "row_language_value"))
         assertEquals("시스템 설정 따르기", textOf(act, "row_theme_value"))
-        assertEquals("v1.0.1", textOf(act, "row_version_value"))
-        assertEquals("모든 날짜 기록", textOf(act, "row_csv_export_value"))
+        assertEquals("v1.0.2", textOf(act, "row_version_value"))
+        // 가이드 16번 — CSV 내보내기 행은 제목 하나뿐(회색 부제·‘무료’ 표기 없음)
+        assertEquals("", textOf(act, "row_csv_export_value"))
+        val csvTexts = textsOf(find(act, "row_csv_export")!!)
+        assertEquals(listOf("CSV 내보내기", "›"), csvTexts)
         val texts = textsOf(act.window.decorView)
         assertTrue(texts.any { it.contains("기기 안에만 저장") })
         assertTrue(texts.any { it.contains("Google AdMob") })
@@ -575,17 +582,23 @@ class MainActivityTest {
     }
 
     @Test
-    fun headerInfoAndSettingsContact_openContactDialog_withOperatorAndEmail() {
+    fun headerHasNoInfoButton_andSettingsContactOpensContactDialog_withOperatorAndEmail() {
         grantActivity()
         val act = launch()
-        click(act, "header_info")
+        // 가이드 15번 — 헤더의 i(정보) 버튼은 없고, 문의하기는 설정 탭 행으로만 연다
+        assertNull(find(act, "header_info"))
+        assertEquals("header_row", find(act, "header_row")?.tag)
+        assertEquals(1, (find(act, "header_row") as ViewGroup).childCount)
+
+        click(act, "tab_settings")
+        click(act, "row_contact")
         val dialog = ShadowDialog.getLatestDialog() as AlertDialog
         val decor = dialog.window!!.decorView
         val texts = textsOf(decor)
         assertTrue(texts.contains("문의하기 · 앱 정보"))
         assertTrue(texts.contains("psdus"))
         assertTrue(texts.contains("psdus0331@gmail.com"))
-        assertTrue(texts.contains("초간단만보기 · v1.0.1"))
+        assertTrue(texts.contains("초간단만보기 · v1.0.2"))
 
         // 이메일 복사
         findTagIn(decor, "contact_copy")!!.performClick()
@@ -623,7 +636,8 @@ class MainActivityTest {
     fun contactLinks_openWebPages() {
         grantActivity()
         val act = launch()
-        click(act, "header_info")
+        click(act, "tab_settings")
+        click(act, "row_contact")
         val decor = (ShadowDialog.getLatestDialog() as AlertDialog).window!!.decorView
         findTagIn(decor, "contact_page")!!.performClick()
         idle()

@@ -14,7 +14,8 @@ const val OPERATOR_NAME = "psdus"
 const val CONTACT_EMAIL = "psdus0331@gmail.com"
 
 /**
- * 설정 탭 — 측정 설정 · 목표/신체 · 화면(언어·테마) · 데이터(CSV) · 정보(문의·방침).
+ * 설정 탭 — 앱 공유 · 측정 설정 · 목표/신체 · 화면(언어·테마) · 데이터(CSV) · 정보(문의·방침).
+ * 가이드 16번 — 제목만 봐도 아는 항목(공유·다른 앱·CSV·개인정보처리방침 행)에는 회색 부제를 넣지 않는다.
  */
 internal fun MainActivity.buildSettingsScreen(): View {
     val scroll = ScrollView(this).apply {
@@ -29,6 +30,28 @@ internal fun MainActivity.buildSettingsScreen(): View {
         tag = "settings_screen"
     }
     scroll.addView(col, FrameLayout.LayoutParams(MATCH, WRAP))
+
+    // ── 가이드 14번: 설정 제일 위(헤더 바로 아래 첫 카드) — 앱 공유하기 · 개발자의 다른 앱 보기
+    col.addView(sectionTitle(R.string.section_share_more))
+    val shareCard = sectionCard("settings_share_more_card")
+    shareCard.addView(
+        valueRow(
+            title = getString(R.string.btn_share_app),
+            value = "",
+            tag = "btn_share_app",
+            valueTag = "btn_share_app_value",
+        ) { shareApp() }
+    )
+    shareCard.addView(divider())
+    shareCard.addView(
+        valueRow(
+            title = getString(R.string.btn_dev_apps),
+            value = "",
+            tag = "btn_dev_apps",
+            valueTag = "btn_dev_apps_value",
+        ) { openDeveloperApps() }
+    )
+    col.addView(shareCard)
 
     // ── 측정: 포그라운드 알림 · 걸음 민감도
     col.addView(sectionTitle(R.string.settings_section_measure))
@@ -110,13 +133,13 @@ internal fun MainActivity.buildSettingsScreen(): View {
     )
     col.addView(displayCard)
 
-    // ── 데이터: CSV 내보내기 (무료)
+    // ── 데이터: CSV 내보내기 (무료 · 제목만 있는 단순 링크 행)
     col.addView(sectionTitle(R.string.settings_section_data))
     val dataCard = sectionCard("data_card")
     dataCard.addView(
         valueRow(
             title = getString(R.string.settings_csv_export),
-            value = getString(R.string.settings_csv_value),
+            value = "",
             tag = "row_csv_export",
             valueTag = "row_csv_export_value",
         ) { exportCsv() }
@@ -279,7 +302,7 @@ internal fun MainActivity.switchRow(
     return row
 }
 
-/** 헤더 ⓘ · 설정에서 여는 문의하기 · 앱 정보 내용. */
+/** 설정의 ‘문의하기 · 앱 정보’ 행에서 여는 문의하기 · 앱 정보 내용. */
 internal fun MainActivity.buildContactDialogView(): View {
     val col = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL

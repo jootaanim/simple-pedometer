@@ -6,7 +6,6 @@
     <string name="tab_today">Hôm nay</string>
     <string name="tab_history">Lịch sử</string>
     <string name="tab_settings">Cài đặt</string>
-    <string name="header_info_desc">Liên hệ &amp; thông tin ứng dụng</string>
     <string name="unit_steps_label">bước</string>
     <string name="goal_percent_label">%1$d%% mục tiêu</string>
     <string name="today_goal_remaining">Còn %1$s bước nữa</string>
@@ -86,8 +85,14 @@
     <string name="dialog_language_title">Chọn ngôn ngữ ứng dụng</string>
     <string name="dialog_theme_title">Chọn giao diện</string>
     <string name="settings_section_data">Dữ liệu</string>
-    <string name="settings_csv_export">Xuất CSV (miễn phí)</string>
-    <string name="settings_csv_value">Tất cả các ngày</string>
+    <string name="settings_csv_export">Xuất CSV</string>
+    <string name="section_share_more">Chia sẻ &amp; thêm</string>
+    <string name="btn_share_app">Chia sẻ ứng dụng</string>
+    <string name="btn_dev_apps">Xem ứng dụng khác của nhà phát triển</string>
+    <string name="share_app_tagline">Tiết kiệm pin không cần GPS: bước hôm nay, vòng mục tiêu, biểu đồ và tiện ích</string>
+    <string name="share_app_message">%1$s\n%2$s\n%3$s</string>
+    <string name="share_app_chooser_title">Chia sẻ ứng dụng</string>
+    <string name="toast_share_app_failed">Không có ứng dụng nào để chia sẻ</string>
     <string name="csv_export_success">Đã lưu CSV: %1$s</string>
     <string name="csv_export_failed">Không thể lưu CSV.</string>
     <string name="settings_section_about">Thông tin</string>

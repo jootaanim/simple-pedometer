@@ -6,7 +6,6 @@
     <string name="tab_today">오늘</string>
     <string name="tab_history">기록</string>
     <string name="tab_settings">설정</string>
-    <string name="header_info_desc">문의하기 · 앱 정보</string>
     <string name="unit_steps_label">걸음</string>
     <string name="goal_percent_label">목표의 %1$d%%</string>
     <string name="today_goal_remaining">목표까지 %1$s걸음 남았어요</string>
@@ -86,8 +85,14 @@
     <string name="dialog_language_title">앱 언어 선택</string>
     <string name="dialog_theme_title">테마 선택</string>
     <string name="settings_section_data">데이터</string>
-    <string name="settings_csv_export">CSV 내보내기 (무료)</string>
-    <string name="settings_csv_value">모든 날짜 기록</string>
+    <string name="settings_csv_export">CSV 내보내기</string>
+    <string name="section_share_more">앱 공유 · 더 보기</string>
+    <string name="btn_share_app">앱 공유하기</string>
+    <string name="btn_dev_apps">개발자의 다른 앱 보기</string>
+    <string name="share_app_tagline">GPS 없이 배터리 절약 — 오늘 걸음·목표 링·기록 그래프·위젯</string>
+    <string name="share_app_message">%1$s\n%2$s\n%3$s</string>
+    <string name="share_app_chooser_title">앱 공유하기</string>
+    <string name="toast_share_app_failed">공유할 앱을 찾을 수 없어요</string>
     <string name="csv_export_success">CSV를 저장했어요: %1$s</string>
     <string name="csv_export_failed">CSV를 저장하지 못했어요.</string>
     <string name="settings_section_about">정보</string>

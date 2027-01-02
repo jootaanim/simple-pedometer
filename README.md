@@ -4,10 +4,10 @@
 GPS 를 쓰지 않고 기기 내장 걸음 센서(TYPE_STEP_COUNTER)만 사용해 배터리를 아끼고, 센서가 없는 기기는 가속도계 리듬 필터로 걸음을 셉니다.
 
 - 패키지명: `com.jootaanim.pedometer`
-- 버전: `1.0.1` (versionCode 2) — 무료 + AdMob 배너 광고 전용
+- 버전: `1.0.2` (versionCode 3) — 무료 + AdMob 배너 광고 전용(전체이용가 G 등급 상한)
 - 최소 지원: Android 8.0 (API 26) / targetSdk 36
 - 언어: 한국어·영어·일본어·중국어 번체·스페인어·포르투갈어(브라질)·독일어·프랑스어·인도네시아어·베트남어 (10개 언어 + 영어 폴백)
-- 광고: 하단 **Google AdMob 배너** (릴리스 앱 ID `ca-app-pub-4656291081553950~5422070105` · `banner_main` `ca-app-pub-4656291081553950/6160436707` / 디버그 빌드는 Google 공식 테스트 ID)
+- 광고: 하단 **Google AdMob 배너** (릴리스 앱 ID `ca-app-pub-4656291081553950~5422070105` · `banner_main` `ca-app-pub-4656291081553950/6160436707` / 디버그 빌드는 Google 공식 테스트 ID). `MobileAds.initialize` 직전에 전역 `RequestConfiguration`으로 `MAX_AD_CONTENT_RATING_G`(전체이용가 G 등급 상한)을 적용해 18세 이상 성인·도박·주류·선정적 광고를 요청하지 않습니다.
 - 저장: 날짜별 걸음 수와 설정은 **기기 내부(SharedPreferences)에만 저장** — 계정·로그인·서버 없음
 - 권한: `ACTIVITY_RECOGNITION`(Android 10+ 런타임) · `POST_NOTIFICATIONS`(Android 13+ 런타임) · `FOREGROUND_SERVICE`/`FOREGROUND_SERVICE_HEALTH` · `RECEIVE_BOOT_COMPLETED` · AdMob 용 `INTERNET`/`ACCESS_NETWORK_STATE`/`AD_ID`. **위치 권한·GPS 미사용**. 유료 상품·결제 권한 없음.
 
@@ -34,11 +34,12 @@ GPS 를 쓰지 않고 기기 내장 걸음 센서(TYPE_STEP_COUNTER)만 사용�
 - **목표 달성 배지 6종**: 첫 걸음 · 첫 목표 달성 · 3일 연속 · 7일 연속 · 7일 기록 · 누적 10만 걸음 + 총 달성 일수·연속 달성 일수
 
 ### 4) 설정 탭 (`SettingsScreen.kt`)
+- **앱 공유 · 더 보기(맨 위 첫 카드)**: `앱 공유하기`(앱 이름·간단 소개·Play 스토어 링크를 `ACTION_SEND` 시스템 공유 시트로) · `개발자의 다른 앱 보기`(`ACTION_VIEW`, https://jootaanim.github.io/)
 - 측정: 포그라운드 알림 스위치, 걸음 민감도(낮음·보통·높음)
 - 목표 · 신체: 일일 목표, 보폭(55~85 cm), 체중(45~90 kg)
 - 화면: 앱 언어(시스템 + 10개 언어), 테마(시스템·라이트·다크)
-- 데이터: **CSV 내보내기(무료)** — Android 10+ `Downloads/Pedometer/pedometer-YYYY-MM-DD.csv` (MediaStore), 그 외 앱 전용 exports 폴더
-- 정보: `문의하기 · 앱 정보`(운영자 `psdus`, `psdus0331@gmail.com` 메일 열기/복사, 문의 페이지·개인정보처리방침 링크) — 헤더 우측 ⓘ 로 어디서나 열림
+- 데이터: **CSV 내보내기** — Android 10+ `Downloads/Pedometer/pedometer-YYYY-MM-DD.csv` (MediaStore), 그 외 앱 전용 exports 폴더
+- 정보: `문의하기 · 앱 정보`(운영자 `psdus`, `psdus0331@gmail.com` 메일 열기/복사, 문의 페이지·개인정보처리방침 링크) — 헤더의 i 버튼 없이 설정 탭의 이 행에서만 엽니다
 - 고지: 기기 내 저장 · Google AdMob 배너
 
 ### 5) 홈 화면 위젯 (`PedometerWidgetProvider.kt`)
@@ -60,7 +61,7 @@ app/src/main/java/com/jootaanim/pedometer/
   MainActivity.kt          진입 Activity, 3단 레이아웃, 3탭, 권한·센서, 설정 다이얼로그, 언어·테마, AdMob
   TodayScreen.kt           오늘 탭(목표 링 카드·통계·권한 카드)
   HistoryScreen.kt         기록 탭(기간 선택·그래프·요약·목표 설정·배지) + HistoryData
-  SettingsScreen.kt        설정 탭(측정·목표·화면·CSV·정보) + 문의하기 다이얼로그
+  SettingsScreen.kt        설정 탭(앱 공유·측정·목표·화면·CSV·정보) + 문의하기 다이얼로그
   GoalRingView.kt          원형 목표 달성 링 커스텀 뷰
   HistoryChartView.kt      일/주/월 막대 그래프 커스텀 뷰
   PedometerMath.kt         거리·칼로리·걷기 시간·달성률·연속 달성·주/월 집계·배지
@@ -97,6 +98,14 @@ RELEASE_SIGNING_PROPERTIES=/path/to/keystore.properties ./gradlew assembleReleas
   - AAB 8,853,729 B · MD5 `5a7458e55b68cc594aeb25bd8032134a` — https://drive.google.com/file/d/15Ul3VcD7ljvq_bwk_QvpjCmzx8PPzAjG/view?usp=drivesdk
 - 서명 인증서 SHA-256 `18:61:E0:59:16:DB:06:F1:70:39:EE:19:0B:28:69:20:9A:9F:3C:50:14:97:51:56:6A:5C:9F:B7:8C:79:E2:56` (업로드 키는 저장소 밖 `downloads/pedometer-keystore/`)
 - 테스트: Robolectric API 35 debug 105건 · release 105건 전부 통과
+
+## 업데이트 기록 (v1.0.2 · 2027-01-02)
+- 앱 가이드 13·14·15·16번 일괄 적용
+  - **13번(광고 안전)**: `MobileAds.setRequestConfiguration(adRequestConfiguration())`을 `MobileAds.initialize(...)` 직전에 호출 — `setMaxAdContentRating(MAX_AD_CONTENT_RATING_G)`
+  - **14번(공유·다른 앱)**: 설정 탭 제일 위(첫 카드)에 `앱 공유하기` · `개발자의 다른 앱 보기` — 10개 언어
+  - **15번(헤더 정리)**: 헤더 오른쪽 위 `i` 버튼 제거 — 문의하기·앱 정보는 설정 탭의 `문의하기 · 앱 정보` 행에서만
+  - **16번(설정 부제 정리)**: 공유·다른 앱·CSV·개인정보처리방침 행의 회색 부제 제거(CSV 행의 ‘(무료)’·‘모든 날짜 기록’ 포함), 포그라운드 알림 설명·기기 저장/광고 안내·버전은 유지
+- 이전 버전(v1.0.1) APK·AAB는 Drive `apps` 폴더에서 휴지통으로 이동
 
 ## 개인정보 · 정책
 - **활동 및 피트니스** 성격의 앱이며 의료·진단 기능은 없습니다(참고용 추정치).

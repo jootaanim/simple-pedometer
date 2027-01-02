@@ -112,6 +112,9 @@ class BrandingAndLocaleTest {
         }
         val extras = listOf(
             File(srcRoot, "README.md"),
+            File("/workspace/downloads/pedometer-store-v1.0.2/playstore_listings_10lang.json"),
+            File("/workspace/downloads/pedometer-store-v1.0.2/playstore_listings_10lang.md"),
+            File("/workspace/downloads/pedometer-store-v1.0.2/NOTES.md"),
             File("/workspace/downloads/pedometer-store-v1.0.1/playstore_listings_10lang.json"),
             File("/workspace/downloads/pedometer-store-v1.0.1/playstore_listings_10lang.md"),
             File("/workspace/downloads/pedometer-store-v1.0.1/NOTES.md"),
@@ -170,6 +173,9 @@ class BrandingAndLocaleTest {
             R.string.widget_description, R.string.widget_today_label, R.string.widget_goal_summary,
             R.string.notification_channel_name, R.string.notification_title, R.string.notification_text,
             R.string.notification_text_goal,
+            R.string.section_share_more, R.string.btn_share_app, R.string.btn_dev_apps,
+            R.string.share_app_tagline, R.string.share_app_message, R.string.share_app_chooser_title,
+            R.string.toast_share_app_failed,
         )
         for ((tag, expected) in expectedNames) {
             val c = localized(tag)
@@ -178,7 +184,7 @@ class BrandingAndLocaleTest {
             for (id in requiredKeys) {
                 assertTrue("non-blank $tag ${c.resources.getResourceEntryName(id)}", c.getString(id).isNotBlank())
             }
-            assertEquals("v1.0.1", c.getString(R.string.app_version_label))
+            assertEquals("v1.0.2", c.getString(R.string.app_version_label))
             assertTrue("pmc: $tag", c.getString(R.string.goal_option, "10,000").contains("10,000"))
             assertTrue("percent: $tag", c.getString(R.string.goal_percent_label, 62).contains("62"))
             if (tag != "en") {
@@ -204,6 +210,7 @@ class BrandingAndLocaleTest {
         val untranslated = setOf(
             "privacy_policy_url", "contact_url", "admob_banner_unit_id",
             "app_version_label", "operator_name", "contact_email", "app_package",
+            "play_store_url", "dev_page_url",
         )
         val defaultKeys = stringKeys(File(res, "values/strings.xml")) - untranslated
         assertTrue("default keys > 110", defaultKeys.size > 110)
@@ -254,8 +261,8 @@ class BrandingAndLocaleTest {
 
         val gradle = File(srcRoot, "app/build.gradle.kts").readText(Charsets.UTF_8)
         assertFalse("build.gradle 에 billingclient 없음", gradle.contains("billing", ignoreCase = true))
-        assertTrue("버전 1.0.1", gradle.contains("versionName = \"1.0.1\""))
-        assertTrue("버전코드 2", gradle.contains("versionCode = 2"))
+        assertTrue("버전 1.0.2", gradle.contains("versionName = \"1.0.2\""))
+        assertTrue("버전코드 3", gradle.contains("versionCode = 3"))
         assertTrue("AdMob 실제 앱 ID 유지", gradle.contains("ca-app-pub-4656291081553950~5422070105"))
 
         val bannedTokens = listOf("billingclient", "BillingManager", "AdFreeStore", "remove_ads", "billing_enabled", "com.android.vending.BILLING")

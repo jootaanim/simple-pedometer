@@ -6,7 +6,6 @@
     <string name="tab_today">Hoje</string>
     <string name="tab_history">Histórico</string>
     <string name="tab_settings">Configurações</string>
-    <string name="header_info_desc">Contato e informações</string>
     <string name="unit_steps_label">passos</string>
     <string name="goal_percent_label">%1$d%% da meta</string>
     <string name="today_goal_remaining">Faltam %1$s passos</string>
@@ -86,8 +85,14 @@
     <string name="dialog_language_title">Escolher idioma do app</string>
     <string name="dialog_theme_title">Escolher tema</string>
     <string name="settings_section_data">Dados</string>
-    <string name="settings_csv_export">Exportar CSV (grátis)</string>
-    <string name="settings_csv_value">Todos os dias</string>
+    <string name="settings_csv_export">Exportar CSV</string>
+    <string name="section_share_more">Compartilhar e mais</string>
+    <string name="btn_share_app">Compartilhar app</string>
+    <string name="btn_dev_apps">Ver outros apps do desenvolvedor</string>
+    <string name="share_app_tagline">Economiza bateria sem GPS: passos de hoje, anel de meta, gráficos e widget</string>
+    <string name="share_app_message">%1$s\n%2$s\n%3$s</string>
+    <string name="share_app_chooser_title">Compartilhar app</string>
+    <string name="toast_share_app_failed">Nenhum app disponível para compartilhar</string>
     <string name="csv_export_success">CSV salvo: %1$s</string>
     <string name="csv_export_failed">Não foi possível salvar o CSV.</string>
     <string name="settings_section_about">Sobre</string>

@@ -30,6 +30,7 @@ import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.MobileAds
+import com.google.android.gms.ads.RequestConfiguration
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.util.Locale
 
@@ -208,23 +209,8 @@ class MainActivity : AppCompatActivity() {
             LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(4f) }
         )
         row.addView(titles, LinearLayout.LayoutParams(0, WRAP, 1f))
-
-        val info = TextView(this).apply {
-            text = "i"
-            gravity = Gravity.CENTER
-            setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 17f)
-            setTextColor(col(R.color.brand_deep))
-            typeface = boldTypeface()
-            includeFontPadding = false
-            contentDescription = getString(R.string.header_info_desc)
-            background = rippleBg(col(R.color.brand_soft), 18f)
-            isClickable = true
-            isFocusable = true
-            tag = "header_info"
-            layoutParams = LinearLayout.LayoutParams(dp(36f), dp(36f))
-            setOnClickListener { showContactDialog() }
-        }
-        row.addView(info)
+        // 가이드 15번 — 헤더 오른쪽 위 i(정보) · 문의 버튼은 두지 않는다.
+        // 문의하기 · 앱 정보는 설정 탭의 ‘문의하기 · 앱 정보’ 행에서만 연다.
         return row
     }
 
@@ -528,6 +514,42 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    // ───────────────────────── 앱 공유 · 개발자의 다른 앱 보기 (가이드 14번) ─────────────────────────
+
+    internal fun shareAppMessage(): String = getString(
+        R.string.share_app_message,
+        getString(R.string.app_name),
+        getString(R.string.share_app_tagline),
+        getString(R.string.play_store_url),
+    )
+
+    internal fun buildShareAppIntent(): Intent = Intent(Intent.ACTION_SEND).apply {
+        type = "text/plain"
+        putExtra(Intent.EXTRA_SUBJECT, getString(R.string.app_name))
+        putExtra(Intent.EXTRA_TEXT, shareAppMessage())
+    }
+
+    /** 앱 이름 · 간단 소개 · Play 스토어 링크를 시스템 공유 시트로 보낸다. */
+    internal fun shareApp() {
+        try {
+            startActivity(Intent.createChooser(buildShareAppIntent(), getString(R.string.share_app_chooser_title)))
+        } catch (_: Throwable) {
+            toast(getString(R.string.toast_share_app_failed))
+        }
+    }
+
+    /** 개발자 페이지(다른 앱 모음)를 브라우저로 연다. */
+    internal fun openDeveloperApps() {
+        try {
+            startActivity(
+                Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.dev_page_url)))
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        } catch (_: Throwable) {
+            toast(getString(R.string.toast_cant_open_browser))
+        }
+    }
+
     internal fun openPrivacyPolicy() = openUrl(getString(R.string.privacy_policy_url))
 
     internal fun openContactPage() = openUrl(getString(R.string.contact_url))
@@ -567,9 +589,21 @@ class MainActivity : AppCompatActivity() {
 
     // ───────────────────────── 하단 광고 (Google AdMob) ─────────────────────────
 
+    /**
+     * 가이드 13번 — 18세 이상 성인 광고 제외.
+     * 모든 광고 요청의 최대 광고 콘텐츠 등급을 전체이용가(`MAX_AD_CONTENT_RATING_G`)로 잠근다.
+     * 반드시 `MobileAds.initialize(...)` 호출 ‘직전’에 전역으로 설정한다.
+     */
+    internal fun adRequestConfiguration(): RequestConfiguration =
+        RequestConfiguration.Builder()
+            .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_G)
+            .build()
+
     private fun setupBanner() {
         if (isTestEnvironment()) return
         try {
+            // 가이드 13번 — initialize 직전에 전역 RequestConfiguration(G 등급 상한)을 적용한다.
+            MobileAds.setRequestConfiguration(adRequestConfiguration())
             MobileAds.initialize(this) {}
             val widthDp = resources.configuration.screenWidthDp
             val adView = AdView(this).apply {

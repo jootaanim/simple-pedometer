@@ -6,7 +6,6 @@
     <string name="tab_today">今日</string>
     <string name="tab_history">記録</string>
     <string name="tab_settings">設定</string>
-    <string name="header_info_desc">お問い合わせ・アプリ情報</string>
     <string name="unit_steps_label">歩</string>
     <string name="goal_percent_label">目標の %1$d%%</string>
     <string name="today_goal_remaining">目標まであと %1$s 歩</string>
@@ -86,8 +85,14 @@
     <string name="dialog_language_title">アプリの言語を選択</string>
     <string name="dialog_theme_title">テーマを選択</string>
     <string name="settings_section_data">データ</string>
-    <string name="settings_csv_export">CSVエクスポート（無料）</string>
-    <string name="settings_csv_value">すべての日</string>
+    <string name="settings_csv_export">CSVエクスポート</string>
+    <string name="section_share_more">共有・その他</string>
+    <string name="btn_share_app">アプリを共有</string>
+    <string name="btn_dev_apps">開発者のほかのアプリを見る</string>
+    <string name="share_app_tagline">GPSなしで省電力 — 今日の歩数・目標リング・記録グラフ・ウィジェット</string>
+    <string name="share_app_message">%1$s\n%2$s\n%3$s</string>
+    <string name="share_app_chooser_title">アプリを共有</string>
+    <string name="toast_share_app_failed">共有できるアプリが見つかりませんでした</string>
     <string name="csv_export_success">CSV を保存しました: %1$s</string>
     <string name="csv_export_failed">CSV を保存できませんでした。</string>
     <string name="settings_section_about">情報</string>

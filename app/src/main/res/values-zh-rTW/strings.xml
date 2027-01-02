@@ -6,7 +6,6 @@
     <string name="tab_today">今天</string>
     <string name="tab_history">紀錄</string>
     <string name="tab_settings">設定</string>
-    <string name="header_info_desc">聯絡與應用程式資訊</string>
     <string name="unit_steps_label">步</string>
     <string name="goal_percent_label">目標的 %1$d%%</string>
     <string name="today_goal_remaining">還差 %1$s 步</string>
@@ -86,8 +85,14 @@
     <string name="dialog_language_title">選擇 App 語言</string>
     <string name="dialog_theme_title">選擇主題</string>
     <string name="settings_section_data">資料</string>
-    <string name="settings_csv_export">匯出 CSV（免費）</string>
-    <string name="settings_csv_value">所有日期</string>
+    <string name="settings_csv_export">匯出 CSV</string>
+    <string name="section_share_more">分享・更多</string>
+    <string name="btn_share_app">分享 App</string>
+    <string name="btn_dev_apps">查看開發者的其他 App</string>
+    <string name="share_app_tagline">不需GPS超省電 — 今日步數、目標環、記錄圖表與小工具</string>
+    <string name="share_app_message">%1$s\n%2$s\n%3$s</string>
+    <string name="share_app_chooser_title">分享 App</string>
+    <string name="toast_share_app_failed">找不到可分享的 App</string>
     <string name="csv_export_success">已儲存 CSV：%1$s</string>
     <string name="csv_export_failed">無法儲存 CSV。</string>
     <string name="settings_section_about">資訊</string>

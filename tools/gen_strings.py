@@ -13,8 +13,11 @@ RES = os.path.join(ROOT, "app", "src", "main", "res")
 ADMOB_BANNER_UNIT_ID = "ca-app-pub-4656291081553950/6160436707"
 PRIVACY_URL = "https://jootaanim.github.io/simple-pedometer/privacy-policy.html"
 CONTACT_URL = "https://jootaanim.github.io/simple-pedometer/contact.html"
-VERSION_LABEL = "v1.0.1"
+VERSION_LABEL = "v1.0.2"
 PACKAGE_NAME = "com.jootaanim.pedometer"
+
+PLAY_STORE_URL = f"https://play.google.com/store/apps/details?id={PACKAGE_NAME}"
+DEV_PAGE_URL = "https://jootaanim.github.io/"
 
 NON_TRANSLATABLE = [
     ("privacy_policy_url", PRIVACY_URL),
@@ -24,6 +27,8 @@ NON_TRANSLATABLE = [
     ("operator_name", "psdus"),
     ("contact_email", "psdus0331@gmail.com"),
     ("app_package", PACKAGE_NAME),
+    ("play_store_url", PLAY_STORE_URL),
+    ("dev_page_url", DEV_PAGE_URL),
 ]
 
 HEADER = {
@@ -86,10 +91,6 @@ k("tab_history", "History", "기록", "記録", "紀錄", "Historial", "Históri
 k("tab_settings", "Settings", "설정", "設定", "設定", "Ajustes", "Configurações", "Einstellungen", "Paramètres", "Pengaturan", "Cài đặt")
 
 # ── 헤더 · 오늘 화면 ──
-k("header_info_desc",
-  "Contact & app info", "문의하기 · 앱 정보", "お問い合わせ・アプリ情報", "聯絡與應用程式資訊",
-  "Contacto e información", "Contato e informações", "Kontakt & App-Info",
-  "Contact et infos de l'app", "Kontak & info aplikasi", "Liên hệ & thông tin ứng dụng")
 k("unit_steps_label", "steps", "걸음", "歩", "步", "pasos", "passos", "Schritte", "pas", "langkah", "bước")
 k("goal_percent_label",
   "%1$d%% of goal", "목표의 %1$d%%", "目標の %1$d%%", "目標的 %1$d%%",
@@ -371,10 +372,43 @@ k("dialog_theme_title",
   "Escolher tema", "Design wählen", "Choisir le thème", "Pilih tema", "Chọn giao diện")
 k("settings_section_data", "Data", "데이터", "データ", "資料", "Datos", "Dados", "Daten", "Données", "Data", "Dữ liệu")
 k("settings_csv_export",
-  "Export CSV (free)", "CSV 내보내기 (무료)", "CSVエクスポート（無料）", "匯出 CSV（免費）",
-  "Exportar CSV (gratis)", "Exportar CSV (grátis)", "CSV exportieren (kostenlos)",
-  "Exporter en CSV (gratuit)", "Ekspor CSV (gratis)", "Xuất CSV (miễn phí)")
-k("settings_csv_value", "All days", "모든 날짜 기록", "すべての日", "所有日期", "Todos los días", "Todos os dias", "Alle Tage", "Tous les jours", "Semua hari", "Tất cả các ngày")
+  "Export CSV", "CSV 내보내기", "CSVエクスポート", "匯出 CSV",
+  "Exportar CSV", "Exportar CSV", "CSV exportieren",
+  "Exporter en CSV", "Ekspor CSV", "Xuất CSV")
+
+# ── 가이드 14번: 앱 공유하기 · 개발자의 다른 앱 보기 (설정 제일 위 카드) ──
+k("section_share_more",
+  "Share & more", "앱 공유 · 더 보기", "共有・その他", "分享・更多",
+  "Compartir y más", "Compartilhar e mais", "Teilen & mehr",
+  "Partager et plus", "Bagikan & lainnya", "Chia sẻ & thêm")
+k("btn_share_app",
+  "Share app", "앱 공유하기", "アプリを共有", "分享 App",
+  "Compartir app", "Compartilhar app", "App teilen",
+  "Partager l'app", "Bagikan aplikasi", "Chia sẻ ứng dụng")
+k("btn_dev_apps",
+  "See developer's other apps", "개발자의 다른 앱 보기", "開発者のほかのアプリを見る", "查看開發者的其他 App",
+  "Ver otras apps del desarrollador", "Ver outros apps do desenvolvedor", "Andere Apps des Entwicklers ansehen",
+  "Voir les autres apps du développeur", "Lihat aplikasi lain dari pengembang", "Xem ứng dụng khác của nhà phát triển")
+k("share_app_tagline",
+  "Battery saving with no GPS — today's steps, goal ring, charts and widget",
+  "GPS 없이 배터리 절약 — 오늘 걸음·목표 링·기록 그래프·위젯",
+  "GPSなしで省電力 — 今日の歩数・目標リング・記録グラフ・ウィジェット",
+  "不需GPS超省電 — 今日步數、目標環、記錄圖表與小工具",
+  "Ahorra batería sin GPS: pasos de hoy, anillo de meta, gráficas y widget",
+  "Economiza bateria sem GPS: passos de hoje, anel de meta, gráficos e widget",
+  "Akku sparen ohne GPS: heutige Schritte, Zielring, Diagramme und Widget",
+  "Économe en batterie sans GPS : pas du jour, anneau d'objectif, graphiques et widget",
+  "Hemat baterai tanpa GPS: langkah hari ini, cincin target, grafik, dan widget",
+  "Tiết kiệm pin không cần GPS: bước hôm nay, vòng mục tiêu, biểu đồ và tiện ích")
+k("share_app_message", *(["%1$s\\n%2$s\\n%3$s"] * 10))
+k("share_app_chooser_title",
+  "Share app", "앱 공유하기", "アプリを共有", "分享 App",
+  "Compartir app", "Compartilhar app", "App teilen",
+  "Partager l'app", "Bagikan aplikasi", "Chia sẻ ứng dụng")
+k("toast_share_app_failed",
+  "No app available to share", "공유할 앱을 찾을 수 없어요", "共有できるアプリが見つかりませんでした", "找不到可分享的 App",
+  "No hay ninguna app disponible para compartir", "Nenhum app disponível para compartilhar", "Keine App zum Teilen gefunden",
+  "Aucune app disponible pour partager", "Tidak ada aplikasi untuk membagikan", "Không có ứng dụng nào để chia sẻ")
 k("csv_export_success",
   "CSV saved: %1$s", "CSV를 저장했어요: %1$s", "CSV を保存しました: %1$s", "已儲存 CSV：%1$s",
   "CSV guardado: %1$s", "CSV salvo: %1$s", "CSV gespeichert: %1$s",
